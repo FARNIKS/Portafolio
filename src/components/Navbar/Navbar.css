@@ -1,0 +1,110 @@
+.navbar-header {
+  position: fixed;
+  top: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: 90%;
+  max-width: 950px;
+  transition: all 0.3s ease;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1.25rem;
+  background: rgba(17, 15, 24, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 9999px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.navbar-header.scrolled .navbar-container {
+  background: rgba(13, 11, 20, 0.92);
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.2);
+}
+
+.navbar-brand {
+  font-family: monospace;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.navbar-brand span {
+  color: var(--purple-accent);
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.navbar-link {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.825rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.navbar-link:hover {
+  color: var(--purple-accent);
+}
+
+.navbar-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.navbar-icon-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  transition: all 0.2s ease;
+  padding: 0.25rem;
+  border-radius: 50%;
+}
+
+.navbar-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.navbar-icon-link:hover {
+  color: var(--purple-accent);
+  transform: translateY(-2px);
+}
+
+.navbar-btn {
+  background: rgba(168, 85, 247, 0.1);
+  color: var(--purple-accent);
+  border: 1px solid var(--purple-accent);
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.navbar-btn:hover {
+  background: var(--purple-accent);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+}
+
+@media (max-width: 640px) {
+  .navbar-nav,
+  .navbar-btn {
+    display: none;
+  }
+}

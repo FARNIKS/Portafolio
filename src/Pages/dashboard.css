@@ -1,0 +1,174 @@
+/* Layout Principal del Dashboard */
+.dashboard-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  /* Espaciado justo para que la barra fija no sobreponga el Hero */
+  padding-top: calc(var(--nav-height, 80px) + 1rem);
+  padding-bottom: 2.5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  box-sizing: border-box;
+}
+
+.bento-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+/* Grilla Sobre Mí */
+.about-stack-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about-bio-card {
+  background: var(--bg-inner-card);
+  padding: 1.25rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.about-highlight {
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.975rem;
+  margin: 0;
+}
+
+.about-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.about-metric-card {
+  background: var(--bg-inner-card);
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.about-metric-card:hover {
+  border-color: rgba(168, 85, 247, 0.4);
+  transform: translateY(-2px);
+}
+
+.about-card-title {
+  font-size: 0.9rem;
+  margin: 0 0 0.2rem 0;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.about-card-title.text-blue {
+  color: var(--blue-light);
+}
+.about-card-title.text-indigo {
+  color: #818cf8;
+}
+.about-card-title.text-purple {
+  color: var(--purple-light);
+}
+.about-card-title.text-emerald {
+  color: #34d399;
+}
+
+.about-card-text {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Sección Contacto */
+.contact-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.contact-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.contact-heading {
+  font-size: 1.15rem;
+  color: var(--text-main);
+  margin: 0;
+  font-weight: 700;
+}
+
+.contact-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.contact-btn {
+  background: var(--bg-inner-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-size: 0.825rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.contact-btn:hover {
+  border-color: var(--purple-accent);
+  color: var(--purple-accent);
+  transform: translateY(-2px);
+}
+
+/* Adaptación Responsiva */
+@media (max-width: 900px) {
+  .about-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 550px) {
+  .dashboard-container {
+    padding-top: calc(var(--nav-height, 80px) + 0.5rem);
+  }
+
+  .about-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .contact-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
