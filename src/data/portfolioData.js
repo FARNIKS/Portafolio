@@ -71,18 +71,18 @@ export const projectsData = [
     githubUrl: null,
     demoUrl: null,
     images: [
-      "src/assets/projects/Correos proyectos/Photo1.jpeg",
-      "src/assets/projects/Correos proyectos/Photo2.jpeg",
-      "src/assets/projects/Correos proyectos/Photo3.jpeg",
-      "src/assets/projects/Correos proyectos/Photo4.jpeg",
-      "src/assets/projects/Correos proyectos/Photo5.jpeg",
-      "src/assets/projects/Correos proyectos/Photo6.jpeg",
+      "/assets/projects/Correos proyectos/Photo1.jpeg",
+      "/assets/projects/Correos proyectos/Photo2.jpeg",
+      "/assets/projects/Correos proyectos/Photo3.jpeg",
+      "/assets/projects/Correos proyectos/Photo4.jpeg",
+      "/assets/projects/Correos proyectos/Photo5.jpeg",
+      "/assets/projects/Correos proyectos/Photo6.jpeg",
     ],
     points: [
-      "Desarrollo de REST API en Laravel 12 con Microsoft SQL Server 2025 y autenticación centralizada LDAP / Active Directory[cite: 32].",
+      "Desarrollo de REST API en Laravel 12 con Microsoft SQL Server 2025 y autenticación centralizada LDAP / Active Directory.",
       "Implementación de Dashboard interactivo en React para la gestión y control de envíos de correo (pausar, reanudar y ejecuciones manuales).",
-      "Automatización diaria de comunicaciones corporativas de cumpleaños y envío programado de reportes de nuevos ingresos a RRHH y nivel organizacional[cite: 32].",
-      "Despliegue y empaquetado integrado de la solución en producción dentro de una sola ruta bajo servidor web IIS[cite: 32].",
+      "Automatización diaria de comunicaciones corporativas de cumpleaños y envío programado de reportes de nuevos ingresos a RRHH y nivel organizacional.",
+      "Despliegue y empaquetado integrado de la solución en producción dentro de una sola ruta bajo servidor web IIS.",
     ],
     tech: [
       "Laravel 12",
@@ -101,15 +101,14 @@ export const projectsData = [
     githubUrl: null,
     demoUrl: null,
     images: [
-      "src/assets/projects/Evaluaciones OBG/Photo1.jpeg",
-      "src/assets/projects/Evaluaciones OBG/Photo2.jpeg",
-      "src/assets/projects/Evaluaciones OBG/Photo3.jpeg",
-      "src/assets/projects/Evaluaciones OBG/Photo4.jpeg",
-      "src/assets/projects/Evaluaciones OBG/Photo5.jpeg",
-      "src/assets/projects/Evaluaciones OBG/Photo6.jpeg",
-      "src/assets/projects/Evaluaciones OBG/Photo7.jpeg",
-      "src/assets/projects/Evaluaciones OBG/Photo8.jpeg",
-      ,
+      "/assets/projects/Evaluaciones OBG/Photo1.jpeg",
+      "/assets/projects/Evaluaciones OBG/Photo2.jpeg",
+      "/assets/projects/Evaluaciones OBG/Photo3.jpeg",
+      "/assets/projects/Evaluaciones OBG/Photo4.jpeg",
+      "/assets/projects/Evaluaciones OBG/Photo5.jpeg",
+      "/assets/projects/Evaluaciones OBG/Photo6.jpeg",
+      "/assets/projects/Evaluaciones OBG/Photo7.jpeg",
+      "/assets/projects/Evaluaciones OBG/Photo8.jpeg",
     ],
     points: [
       "Reingeniería y migración de código legacy hacia una arquitectura moderna y desacoplada mediante REST APIs en Laravel 12 y React.",
@@ -134,11 +133,11 @@ export const projectsData = [
     githubUrl: null,
     demoUrl: null,
     images: [
-      "src/assets/projects/Modulo de viajes y gastos/Photo1.jpeg",
-      "src/assets/projects/Modulo de viajes y gastos/Photo2.jpeg",
-      "src/assets/projects/Modulo de viajes y gastos/Photo3.jpeg",
-      "src/assets/projects/Modulo de viajes y gastos/Photo4.jpeg",
-      "src/assets/projects/Modulo de viajes y gastos/Photo5.jpeg",
+      "/assets/projects/Modulo de viajes y gastos/Photo1.jpeg",
+      "/assets/projects/Modulo de viajes y gastos/Photo2.jpeg",
+      "/assets/projects/Modulo de viajes y gastos/Photo3.jpeg",
+      "/assets/projects/Modulo de viajes y gastos/Photo4.jpeg",
+      "/assets/projects/Modulo de viajes y gastos/Photo5.jpeg",
     ],
     points: [
       "Diseño y construcción de interfaz modular en React para la rendición de cuentas, control de gastos y legalización de viáticos en tiempo real.",
@@ -190,6 +189,17 @@ export const skillCategories = [
 export const certificatesData = [
   {
     id: "1",
+    badge: "Título Tecnológico",
+    period: "2024 2026",
+    title: "Tecnólogo en Análisis y Desarrollo de Software (ADSO) ",
+    issuer: "SENA",
+    issueDate: "2026",
+    description:
+      "Formación integral en elicitación de requisitos, modelado UML, arquitectura de software, bases de datos relacionales, desarrollo web full stack y pruebas de software.",
+    pdf: "",
+  },
+  {
+    id: "2",
     badge: "Programa Completo",
     period: "2024",
     title: "Programa Front-End G6 - ONE",
@@ -199,10 +209,10 @@ export const certificatesData = [
     credentialId: "program-15",
     description:
       "Programa integrador de 6 formaciones completas abarcando todo el ecosistema de desarrollo Front-End profesional.",
-    pdf: "src/assets/certs/Miguel Angel Jimenez Fajardo - Frontend -.pdf",
+    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Frontend -.pdf",
   },
   {
-    id: "2",
+    id: "3",
     badge: "Programa Completo",
     period: "2023",
     title: "Programa Java G5 - ONE",
@@ -212,10 +222,10 @@ export const certificatesData = [
     credentialId: "program-6",
     description:
       "Programa intensivo de 6 formaciones enfocado en el desarrollo backend integral y arquitectura con Java.",
-    pdf: "src/assets/certs/MiguelAngelJimenezFajardo - Programa  certificado java -.pdf",
+    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Programa  certificado java -.pdf",
   },
   {
-    id: "3",
+    id: "4",
     badge: "Especialización",
     period: "2024",
     title: "Formación Front-End G6 - ONE",
@@ -225,10 +235,10 @@ export const certificatesData = [
     credentialId: "degree-frontend-grupo6-one-15715",
     description:
       "Programa enfocado en consolidar bases sólidas para el desarrollo de interfaces web escalables y modernas.",
-    pdf: "src/assets/certs/Miguel Angel Jimenez Fajardo - Formación en react.pdf",
+    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Formación en react.pdf",
   },
   {
-    id: "4",
+    id: "5",
     badge: "Especialización",
     period: "2024",
     title: "Formación React G6 - ONE",
@@ -238,10 +248,10 @@ export const certificatesData = [
     credentialId: "degree-react-grupo6-one-15716",
     description:
       "Capacitación centrada en la arquitectura de componentes, gestión de estados y buenas prácticas con React.",
-    pdf: "src/assets/certs/Miguel Angel Jimenez Fajardo - Formación - Alura certificado.pdf",
+    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Formación - Alura certificado.pdf",
   },
   {
-    id: "5",
+    id: "6",
     badge: "Especialización",
     period: "2024",
     title: "Formación Explora React con JavaScript",
@@ -251,10 +261,10 @@ export const certificatesData = [
     credentialId: "degree-react-v15784-15784",
     description:
       "Especialización práctica orientada a profundizar en el ecosistema de React y patrones avanzados con JavaScript.",
-    pdf: "src/assets/certs/Miguel Angel Jimenez Fajardo - Formación Explora React con JavaScript - Alura.pdf",
+    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Formación Explora React con JavaScript - Alura.pdf",
   },
   {
-    id: "6",
+    id: "7",
     badge: "Especialización",
     period: "2023",
     title: "Formación Java y Spring Boot G5 - ONE",
@@ -264,10 +274,10 @@ export const certificatesData = [
     credentialId: "degree-spring-framework-grupo-5-one-15582",
     description:
       "Formación avanzada en la creación de servicios web robustos y APIs REST utilizando el framework Spring Boot.",
-    pdf: "src/assets/certs/MiguelAngelJimenezFajardo - Formación - Jaba y springboot one.pdf",
+    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Formación - Jaba y springboot one.pdf",
   },
   {
-    id: "7",
+    id: "8",
     badge: "Especialización",
     period: "2023",
     title: "Formación Java Orientado a Objetos G5 - ONE",
@@ -277,10 +287,10 @@ export const certificatesData = [
     credentialId: "degree-javaoo-grupo5-one-15581",
     description:
       "Dominio de los fundamentos y pilares de la Programación Orientada a Objetos (POO) aplicados al lenguaje Java.",
-    pdf: "src/assets/certs/MiguelAngelJimenezFajardo - Formación - Alura java.pdf",
+    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Formación - Alura java.pdf",
   },
   {
-    id: "8",
+    id: "9",
     badge: "Especialización",
     period: "2023",
     title: "Formación SQL con MySQL Server de Oracle - ONE",
@@ -290,10 +300,10 @@ export const certificatesData = [
     credentialId: "degree-oracle-mysql-one-15452",
     description:
       "Diseño, modelado y gestión avanzada de bases de datos relacionales orientadas al rendimiento corporativo.",
-    pdf: "src/assets/certs/MiguelAngelJimenezFajardo - Formación  sql- Alura one.pdf",
+    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Formación  sql- Alura one.pdf",
   },
   {
-    id: "9",
+    id: "10",
     badge: "Formación Técnica",
     period: "2023",
     title: "Formación Integre Aplicaciones Java con Base de Datos",
@@ -303,10 +313,10 @@ export const certificatesData = [
     credentialId: "degree-java-con-banco-de-datos-15572",
     description:
       "Conexión y persistencia de datos relacionales integrando aplicaciones de escritorio y backend en Java.",
-    pdf: "src/assets/certs/MiguelAngelJimenezFajardo - Formación Integre aplicaciones Java con Base de datos - Alura.pdf",
+    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Formación Integre aplicaciones Java con Base de datos - Alura.pdf",
   },
   {
-    id: "10",
+    id: "11",
     badge: "Formación Técnica",
     period: "2023",
     title: "Formación Java y Spring Boot",
@@ -316,10 +326,10 @@ export const certificatesData = [
     credentialId: "degree-java-spring-boot-15636",
     description:
       "Implementación práctica de arquitecturas empresariales desacopladas con Java y Spring.",
-    pdf: "src/assets/certs/MiguelAngelJimenezFajardo - Formación Java y Spring Boot - Alura.pdf",
+    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Formación Java y Spring Boot - Alura.pdf",
   },
   {
-    id: "11",
+    id: "12",
     badge: "Formación Técnica",
     period: "2023",
     title: "Formación SQL con MySQL",
@@ -329,10 +339,10 @@ export const certificatesData = [
     credentialId: "degree-sql-con-mysql-15415",
     description:
       "Construcción de consultas complejas, procedimientos y administración de esquemas en bases de datos relacionales.",
-    pdf: "src/assets/certs/MiguelAngelJimenezFajardo - Formación SQL con MySQL - Alura.pdf",
+    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Formación SQL con MySQL - Alura.pdf",
   },
   {
-    id: "12",
+    id: "13",
     badge: "Fundamentos",
     period: "2024",
     title: "Formación Principiante en Programación G6 - ONE",
@@ -342,10 +352,10 @@ export const certificatesData = [
     credentialId: "degree-programacion-primeros-pasos-grupo6-one-15702",
     description:
       "Ruta formativa inicial para dominar la lógica computacional y los fundamentos esenciales de la programación.",
-    pdf: "src/assets/certs/Miguel Angel Jimenez Fajardo - Formación - Alura.pdf",
+    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Formación - Alura.pdf",
   },
   {
-    id: "13",
+    id: "14",
     badge: "Fundamentos",
     period: "2024",
     title: "Formación Lógica de Programación con JavaScript",
@@ -355,10 +365,10 @@ export const certificatesData = [
     credentialId: "degree-programacion-primeros-pasos-15697",
     description:
       "Entrenamiento enfocado en la resolución algorítmica de problemas utilizando JavaScript como lenguaje base.",
-    pdf: "src/assets/certs/Miguel Angel Jimenez Fajardo - Formación Lógica de programación con JavaScript - Alura.pdf",
+    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Formación Lógica de programación con JavaScript - Alura.pdf",
   },
   {
-    id: "14",
+    id: "15",
     badge: "Desarrollo Personal",
     period: "2024",
     title: "Formación Desarrollo Personal G6 - ONE",
@@ -368,10 +378,10 @@ export const certificatesData = [
     credentialId: "degree-desarrollo-personal-grupo6-one-15703",
     description:
       "Programa complementario orientado al fortalecimiento de habilidades blandas, productividad y gestión profesional.",
-    pdf: "src/assets/certs/Miguel Angel Jimenez Fajardo - Formación - Alura yo.pdf",
+    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Formación - Alura yo.pdf",
   },
   {
-    id: "15",
+    id: "16",
     badge: "Curso Profesional",
     period: "2025",
     title: "Curso Profesional de JavaScript",
@@ -381,10 +391,10 @@ export const certificatesData = [
     credentialId: "3208206c-660d-45bc-8430-23a0e5e09203",
     description:
       "Estudio avanzado de las características modernas de JavaScript, closures, asincronía y optimización de código.",
-    pdf: "src/assets/certs/Certificado - Curso profesional de JavaScript.pdf",
+    pdf: "/assets/certs/Certificado - Curso profesional de JavaScript.pdf",
   },
   {
-    id: "16",
+    id: "17",
     badge: "Curso Profesional",
     period: "2025",
     title: "Curso de Python Profesional",
@@ -394,10 +404,10 @@ export const certificatesData = [
     credentialId: "3bc144b2-c265-49cc-9322-35988e313865",
     description:
       "Inmersión profunda en programación orientada a objetos, estructuras de datos y buenas prácticas en Python.",
-    pdf: "src/assets/certs/Certificado - Curso de Python Profesional.pdf",
+    pdf: "/assets/certs/Certificado - Curso de Python Profesional.pdf",
   },
   {
-    id: "17",
+    id: "18",
     badge: "Curso Profesional",
     period: "2025",
     title: "Curso Profesional de Git",
@@ -407,10 +417,10 @@ export const certificatesData = [
     credentialId: "a7fc3514-ebb2-4437-9994-79fdfd07dc3b",
     description:
       "Dominio completo del control de versiones, flujos de trabajo profesionales, gestión de ramas y resolución de conflictos.",
-    pdf: "src/assets/certs/Certificado - Curso profesional de Git.pdf",
+    pdf: "/assets/certs/Certificado - Curso profesional de Git.pdf",
   },
   {
-    id: "18",
+    id: "19",
     badge: "Curso Profesional",
     period: "2025",
     title: "Curso a Fondo de GitHub",
@@ -420,6 +430,6 @@ export const certificatesData = [
     credentialId: "9db0f304-8bcf-4375-8551-e15e5elc0d03",
     description:
       "Uso avanzado de herramientas de colaboración, flujos de trabajo y administración integral de repositorios en equipo.",
-    pdf: "src/assets/certs/Certificado - Curso a fondo de GitHub.pdf",
+    pdf: "/assets/certs/Certificado - Curso a fondo de GitHub.pdf",
   },
 ];
