@@ -1,3 +1,5 @@
+// src/components/Certs/Certs.jsx
+
 import React, { useState, useEffect, useCallback } from "react";
 import { certificatesData } from "../../data/portfolioData";
 import "./Certs.css";
@@ -15,7 +17,6 @@ export const Certs = () => {
     document.body.style.overflow = "hidden";
   };
 
-  // Manejo de la tecla Escape para cerrar el modal
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape" && selectedCert) {
@@ -46,9 +47,11 @@ export const Certs = () => {
         {certificatesData && certificatesData.length > 0 ? (
           certificatesData.map((cert, index) => {
             const keyId = cert.id || `cert-${index}`;
+            const pdfUrl = cert.pdf ? encodeURI(cert.pdf) : null;
+
             return (
               <div key={keyId} className="cert-box">
-                {/* Previsualización limpia en Card */}
+                {/* Previsualización en Card */}
                 <div
                   className="cert-media-preview"
                   onClick={() => openModal(cert)}
@@ -56,18 +59,14 @@ export const Certs = () => {
                   tabIndex={0}
                   onKeyDown={(e) => e.key === "Enter" && openModal(cert)}
                 >
-                  {cert.pdf ? (
+                  {pdfUrl ? (
                     <div className="pdf-thumbnail-wrapper">
-                      <object
-                        data={`${cert.pdf}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
-                        type="application/pdf"
-                        className="cert-pdf-thumbnail"
+                      <iframe
+                        src={`${pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
                         title={`Vista previa de ${cert.title}`}
-                      >
-                        <div className="cert-img-fallback">
-                          <span className="fallback-icon">📄</span>
-                        </div>
-                      </object>
+                        className="cert-pdf-thumbnail"
+                        loading="lazy"
+                      />
                     </div>
                   ) : (
                     <div className="cert-img-fallback">
@@ -212,17 +211,11 @@ export const Certs = () => {
               <div className="modal-preview-frame">
                 {selectedCert.pdf ? (
                   <div className="modal-pdf-crop-wrapper">
-                    <object
-                      data={`${selectedCert.pdf}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
-                      type="application/pdf"
+                    <iframe
+                      src={`${encodeURI(selectedCert.pdf)}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
                       className="modal-pdf-adapted"
                       title={`Documento PDF de ${selectedCert.title}`}
-                    >
-                      <div className="modal-no-preview">
-                        <span>📄</span>
-                        <p>Vista previa no disponible</p>
-                      </div>
-                    </object>
+                    />
                   </div>
                 ) : (
                   <div className="modal-no-preview">
@@ -245,13 +238,13 @@ export const Certs = () => {
 
               {selectedCert.pdf && (
                 <a
-                  href={selectedCert.pdf}
+                  href={encodeURI(selectedCert.pdf)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="cert-btn download-btn"
                 >
                   <span className="btn-icon">📥</span>
-                  <span>Descargar PDF</span>
+                  <span>Ver / Descargar PDF</span>
                 </a>
               )}
             </div>

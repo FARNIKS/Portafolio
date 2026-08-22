@@ -209,7 +209,7 @@ export const certificatesData = [
     credentialId: "program-15",
     description:
       "Programa integrador de 6 formaciones completas abarcando todo el ecosistema de desarrollo Front-End profesional.",
-    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Frontend -.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Frontend.pdf",
   },
   {
     id: "3",
@@ -222,7 +222,7 @@ export const certificatesData = [
     credentialId: "program-6",
     description:
       "Programa intensivo de 6 formaciones enfocado en el desarrollo backend integral y arquitectura con Java.",
-    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Programa  certificado java -.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Programa_Certificado_Java.pdf",
   },
   {
     id: "4",
@@ -235,7 +235,7 @@ export const certificatesData = [
     credentialId: "degree-frontend-grupo6-one-15715",
     description:
       "Programa enfocado en consolidar bases sólidas para el desarrollo de interfaces web escalables y modernas.",
-    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Formación en react.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Formacion_React.pdf",
   },
   {
     id: "5",
@@ -248,7 +248,7 @@ export const certificatesData = [
     credentialId: "degree-react-grupo6-one-15716",
     description:
       "Capacitación centrada en la arquitectura de componentes, gestión de estados y buenas prácticas con React.",
-    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Formación - Alura certificado.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Formacion_Alura_Certificado.pdf",
   },
   {
     id: "6",
@@ -261,7 +261,7 @@ export const certificatesData = [
     credentialId: "degree-react-v15784-15784",
     description:
       "Especialización práctica orientada a profundizar en el ecosistema de React y patrones avanzados con JavaScript.",
-    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Formación Explora React con JavaScript - Alura.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Explora_React_JavaScript.pdf",
   },
   {
     id: "7",
@@ -274,7 +274,7 @@ export const certificatesData = [
     credentialId: "degree-spring-framework-grupo-5-one-15582",
     description:
       "Formación avanzada en la creación de servicios web robustos y APIs REST utilizando el framework Spring Boot.",
-    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Formación - Jaba y springboot one.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Formacion_Java_SpringBoot_One.pdf",
   },
   {
     id: "8",
@@ -287,7 +287,7 @@ export const certificatesData = [
     credentialId: "degree-javaoo-grupo5-one-15581",
     description:
       "Dominio de los fundamentos y pilares de la Programación Orientada a Objetos (POO) aplicados al lenguaje Java.",
-    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Formación - Alura java.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Formacion_Alura_Java.pdf",
   },
   {
     id: "9",
@@ -300,7 +300,7 @@ export const certificatesData = [
     credentialId: "degree-oracle-mysql-one-15452",
     description:
       "Diseño, modelado y gestión avanzada de bases de datos relacionales orientadas al rendimiento corporativo.",
-    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Formación  sql- Alura one.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Formacion_SQL_AluraOne.pdf",
   },
   {
     id: "10",
@@ -313,7 +313,7 @@ export const certificatesData = [
     credentialId: "degree-java-con-banco-de-datos-15572",
     description:
       "Conexión y persistencia de datos relacionales integrando aplicaciones de escritorio y backend en Java.",
-    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Formación Integre aplicaciones Java con Base de datos - Alura.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Integra_Java_BD.pdf",
   },
   {
     id: "11",
@@ -326,7 +326,7 @@ export const certificatesData = [
     credentialId: "degree-java-spring-boot-15636",
     description:
       "Implementación práctica de arquitecturas empresariales desacopladas con Java y Spring.",
-    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Formación Java y Spring Boot - Alura.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Formacion_Java_SpringBoot.pdf",
   },
   {
     id: "12",
@@ -339,7 +339,7 @@ export const certificatesData = [
     credentialId: "degree-sql-con-mysql-15415",
     description:
       "Construcción de consultas complejas, procedimientos y administración de esquemas en bases de datos relacionales.",
-    pdf: "/assets/certs/MiguelAngelJimenezFajardo - Formación SQL con MySQL - Alura.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Formacion_SQL_MySQL.pdf",
   },
   {
     id: "13",
@@ -352,7 +352,7 @@ export const certificatesData = [
     credentialId: "degree-programacion-primeros-pasos-grupo6-one-15702",
     description:
       "Ruta formativa inicial para dominar la lógica computacional y los fundamentos esenciales de la programación.",
-    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Formación - Alura.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Formacion_Alura.pdf",
   },
   {
     id: "14",
@@ -365,7 +365,7 @@ export const certificatesData = [
     credentialId: "degree-programacion-primeros-pasos-15697",
     description:
       "Entrenamiento enfocado en la resolución algorítmica de problemas utilizando JavaScript como lenguaje base.",
-    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Formación Lógica de programación con JavaScript - Alura.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Logica_Programacion_JavaScript.pdf",
   },
   {
     id: "15",
@@ -378,7 +378,7 @@ export const certificatesData = [
     credentialId: "degree-desarrollo-personal-grupo6-one-15703",
     description:
       "Programa complementario orientado al fortalecimiento de habilidades blandas, productividad y gestión profesional.",
-    pdf: "/assets/certs/Miguel Angel Jimenez Fajardo - Formación - Alura yo.pdf",
+    pdf: "/assets/certs/MiguelAngel_Jimenez_Formacion_Alura_Yo.pdf",
   },
   {
     id: "16",
@@ -391,7 +391,7 @@ export const certificatesData = [
     credentialId: "3208206c-660d-45bc-8430-23a0e5e09203",
     description:
       "Estudio avanzado de las características modernas de JavaScript, closures, asincronía y optimización de código.",
-    pdf: "/assets/certs/Certificado - Curso profesional de JavaScript.pdf",
+    pdf: "/assets/certs/Certificado_Curso_Profesional_JavaScript.pdf",
   },
   {
     id: "17",
@@ -404,7 +404,7 @@ export const certificatesData = [
     credentialId: "3bc144b2-c265-49cc-9322-35988e313865",
     description:
       "Inmersión profunda en programación orientada a objetos, estructuras de datos y buenas prácticas en Python.",
-    pdf: "/assets/certs/Certificado - Curso de Python Profesional.pdf",
+    pdf: "/assets/certs/Certificado_Curso_Python_Profesional.pdf",
   },
   {
     id: "18",
@@ -417,7 +417,7 @@ export const certificatesData = [
     credentialId: "a7fc3514-ebb2-4437-9994-79fdfd07dc3b",
     description:
       "Dominio completo del control de versiones, flujos de trabajo profesionales, gestión de ramas y resolución de conflictos.",
-    pdf: "/assets/certs/Certificado - Curso profesional de Git.pdf",
+    pdf: "/assets/certs/Certificado_Curso_Profesional_Git.pdf",
   },
   {
     id: "19",
@@ -430,6 +430,6 @@ export const certificatesData = [
     credentialId: "9db0f304-8bcf-4375-8551-e15e5elc0d03",
     description:
       "Uso avanzado de herramientas de colaboración, flujos de trabajo y administración integral de repositorios en equipo.",
-    pdf: "/assets/certs/Certificado - Curso a fondo de GitHub.pdf",
+    pdf: "/assets/certs/Certificado_Curso_A_Fondo_GitHub.pdf",
   },
 ];

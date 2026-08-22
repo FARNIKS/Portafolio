@@ -1,13 +1,34 @@
-/* Layout Principal del Dashboard */
+/* ==========================================================================
+   1. RESET GLOBAL DE RESPONSIVIDAD (EVITA DESBORDAMIENTO HORIZONTAL)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   2. LAYOUT PRINCIPAL DEL DASHBOARD Y GRID
+   ========================================================================== */
+
 .dashboard-container {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  /* Espaciado justo para que la barra fija no sobreponga el Hero */
-  padding-top: calc(var(--nav-height, 80px) + 1rem);
+  padding-top: calc(var(--nav-height, 80px) + 0.75rem);
   padding-bottom: 2.5rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: clamp(0.5rem, 3vw, 1rem);
+  padding-right: clamp(0.5rem, 3vw, 1rem);
   box-sizing: border-box;
 }
 
@@ -16,32 +37,121 @@
   flex-direction: column;
   gap: 1.25rem;
   width: 100%;
+  min-width: 0; /* Previene que la grilla o flexbox colapse fuera del marco */
+  box-sizing: border-box;
 }
 
-/* Grilla Sobre Mí */
+/* Tarjeta Bento Base Global */
+.bento-card {
+  background: var(--bg-card, #13111c);
+  border: 1px solid var(--border-color, #272338);
+  border-radius: 1.25rem;
+  padding: clamp(0.75rem, 3vw, 1.25rem);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow: hidden; /* Corta cualquier posible hijo flotante */
+  min-width: 0;
+}
+
+/* Encabezados genéricos de sección */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color, #272338);
+  padding-bottom: 0.75rem;
+  margin: 0;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.section-icon {
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-family: var(--font-pixel, monospace);
+  font-size: clamp(0.65rem, 2vw, 0.85rem);
+  color: #e8e8c6;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+/* Tag Pixel Estándar Ajustado */
+.pixel-tag {
+  font-family: var(--font-pixel, monospace);
+  font-size: clamp(0.5rem, 1.5vw, 0.65rem);
+  color: #a855f7;
+  background-color: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: normal; /* Permite wrap en móviles pequeños */
+  word-break: break-word;
+  max-width: 100%;
+  text-align: center;
+}
+
+/* ==========================================================================
+   3. SECCIÓN SOBRE MÍ (ABOUT)
+   ========================================================================== */
+
 .about-stack-layout {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 .about-bio-card {
-  background: var(--bg-inner-card);
-  padding: 1.25rem;
+  background: var(--bg-inner-card, #110f18);
+  padding: clamp(0.75rem, 2.5vw, 1.25rem);
   border-radius: 0.85rem;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-color, #272338);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  color: var(--text-muted, #94a3b8);
+  font-size: clamp(0.8rem, 1.8vw, 0.9rem);
   line-height: 1.6;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.about-bio-card p {
+  margin: 0;
 }
 
 .about-highlight {
-  color: var(--text-main);
+  color: var(--text-main, #ffffff);
   font-weight: 600;
-  font-size: 0.975rem;
+  font-size: clamp(0.85rem, 2vw, 0.975rem);
   margin: 0;
 }
 
@@ -49,16 +159,20 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0.85rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .about-metric-card {
-  background: var(--bg-inner-card);
-  padding: 0.85rem 1rem;
+  background: var(--bg-inner-card, #110f18);
+  padding: 0.85rem 0.75rem;
   border-radius: 0.85rem;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-color, #272338);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
   transition:
     border-color 0.2s ease,
     transform 0.2s ease;
@@ -70,78 +184,142 @@
 }
 
 .about-card-title {
-  font-size: 0.9rem;
+  font-size: clamp(0.8rem, 1.8vw, 0.9rem);
   margin: 0 0 0.2rem 0;
   font-weight: 700;
-  color: var(--text-main);
+  color: var(--text-main, #ffffff);
+  word-break: break-word;
 }
 
 .about-card-title.text-blue {
-  color: var(--blue-light);
+  color: #60a5fa;
 }
 .about-card-title.text-indigo {
   color: #818cf8;
 }
 .about-card-title.text-purple {
-  color: var(--purple-light);
+  color: #c084fc;
 }
 .about-card-title.text-emerald {
   color: #34d399;
 }
 
 .about-card-text {
-  font-size: 0.775rem;
-  color: var(--text-muted);
+  font-size: clamp(0.675rem, 1.5vw, 0.775rem);
+  color: var(--text-muted, #94a3b8);
   margin: 0;
+  word-break: break-word;
 }
 
-/* Sección Contacto */
+/* ==========================================================================
+   4. SECCIÓN CONTACTO
+   ========================================================================== */
+
 .contact-card {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .contact-header {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.35rem;
+  min-width: 0;
 }
 
 .contact-heading {
-  font-size: 1.15rem;
-  color: var(--text-main);
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  color: var(--text-main, #ffffff);
   margin: 0;
   font-weight: 700;
+  word-break: break-word;
 }
 
 .contact-buttons {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  width: auto;
 }
 
 .contact-btn {
-  background: var(--bg-inner-card);
-  border: 1px solid var(--border-color);
-  color: var(--text-main);
-  padding: 0.55rem 1.1rem;
+  background: var(--bg-inner-card, #110f18);
+  border: 1px solid var(--border-color, #272338);
+  color: var(--text-main, #ffffff);
+  padding: 0.55rem 0.85rem;
   border-radius: 0.5rem;
   text-decoration: none;
-  font-size: 0.825rem;
+  font-size: clamp(0.725rem, 1.6vw, 0.825rem);
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   transition: all 0.2s ease;
+  white-space: normal;
+  text-align: center;
+  word-break: break-word;
 }
 
 .contact-btn:hover {
-  border-color: var(--purple-accent);
-  color: var(--purple-accent);
+  border-color: #a855f7;
+  color: #a855f7;
   transform: translateY(-2px);
 }
 
-/* Adaptación Responsiva */
+/* ==========================================================================
+   5. REGLAS ESPECÍFICAS PARA CORREGIR LA TARJETA HERO (`Hero.css`)
+   ========================================================================== */
+
+.hero-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.hero-card *,
+.hero-card *::before,
+.hero-card *::after {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.hero-card h1,
+.hero-card h2,
+.hero-card h3,
+.hero-card p,
+.hero-card span {
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  hyphens: auto;
+}
+
+/* Ajustes de botones dentro de Hero */
+.hero-card .hero-buttons,
+.hero-card div[class*="buttons"] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  width: 100% !important;
+}
+
+.hero-card a,
+.hero-card button {
+  max-width: 100% !important;
+  flex: 1 1 auto;
+  white-space: normal !important;
+}
+
+/* ==========================================================================
+   6. MEDIA QUERIES RESPONSIVAS Y PANTALLAS PEQUEÑAS
+   ========================================================================== */
+
 @media (max-width: 900px) {
   .about-metrics-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -149,13 +327,25 @@
 
   .contact-card {
     flex-direction: column;
+    align-items: stretch;
     text-align: center;
+  }
+
+  .contact-header {
+    align-items: center;
+  }
+
+  .contact-buttons {
+    justify-content: center;
+    width: 100%;
   }
 }
 
 @media (max-width: 550px) {
   .dashboard-container {
     padding-top: calc(var(--nav-height, 80px) + 0.5rem);
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
   }
 
   .about-metrics-grid {
@@ -169,6 +359,5 @@
 
   .contact-btn {
     width: 100%;
-    text-align: center;
   }
 }

@@ -9,13 +9,11 @@ import { Certs } from "../components/Certs/Certs";
 import { aboutData } from "../data/portfolioData";
 
 export const Dashboard = () => {
-  // Número de WhatsApp formateado con código de país (57)
   const whatsappNumber = "573229020818";
   const whatsappMessage = encodeURIComponent(
     "Hola Miguel, vi tu portafolio y me gustaría hablar contigo sobre un proyecto.",
   );
 
-  // Enlace mailto nativo con asunto y cuerpo predeterminados
   const emailSubject = encodeURIComponent(
     "Propuesta de Proyecto / Contacto desde Portafolio",
   );
@@ -31,7 +29,7 @@ export const Dashboard = () => {
       <main className="bento-grid">
         <Hero />
 
-        {/* Sección Sobre Mí Dinámica */}
+        {/* Sección Sobre Mí */}
         <section className="bento-card col-span-12" id="about">
           <div className="section-header">
             <div className="section-title-group">
@@ -43,12 +41,10 @@ export const Dashboard = () => {
 
           <div className="about-stack-layout">
             <div className="about-bio-card">
-              {/* Subtítulo / Highlight */}
               {aboutData.subtitle && (
                 <p className="about-highlight">{aboutData.subtitle}</p>
               )}
 
-              {/* Renderizado de párrafos con soporte para saltos de línea \n\n */}
               {aboutData.bio
                 .split("\n\n")
                 .filter(Boolean)
@@ -57,7 +53,7 @@ export const Dashboard = () => {
                 ))}
             </div>
 
-            {/* Tarjetas de Métricas Creadas Dinámicamente */}
+            {/* Tarjetas de Métricas */}
             <div className="about-metrics-grid">
               {aboutData.metrics.map((metric, idx) => (
                 <div key={idx} className="about-metric-card">
@@ -76,19 +72,17 @@ export const Dashboard = () => {
         <Projects />
         <Certs />
 
-        {/* Sección de Contacto Actualizada */}
+        {/* Sección Contacto */}
         <section className="bento-card contact-card col-span-12" id="contact">
           <div className="contact-header">
             <span className="pixel-tag">DISPONIBLE</span>
             <h3 className="contact-heading">¿Hablamos de un proyecto?</h3>
           </div>
           <div className="contact-buttons">
-            {/* Botón de Enviar Correo (Nativo) */}
             <a href={mailtoLink} className="contact-btn">
               ✉️ Enviar Correo
             </a>
 
-            {/* Botón de WhatsApp Directo */}
             <a
               href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
               target="_blank"
@@ -98,7 +92,6 @@ export const Dashboard = () => {
               💬 WhatsApp
             </a>
 
-            {/* Botón de GitHub */}
             <a
               href="https://github.com/FARNIKS"
               target="_blank"

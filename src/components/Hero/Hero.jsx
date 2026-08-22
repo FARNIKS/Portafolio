@@ -34,6 +34,7 @@ export const Hero = () => {
           </div>
         </div>
 
+        {/* Avatar a la derecha */}
         <div className="hero-avatar-container">
           <div className="hero-avatar-frame">
             <img

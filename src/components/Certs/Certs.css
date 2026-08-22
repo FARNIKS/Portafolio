@@ -1,18 +1,79 @@
 /* ==========================================================================
-   1. TARJETAS Y CONTENEDOR HORIZONTAL
+    1. CONTENEDOR Y ENCABEZADO
    ========================================================================== */
 
 .certs-card {
   background: var(--bg-card, #13111c);
   border: 1px solid var(--border-color, #272338);
   border-radius: 1.25rem;
-  padding: 1.5rem;
+  padding: clamp(0.85rem, 2.5vw, 1.5rem);
   width: 100%;
+  max-width: 100%;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  overflow: hidden;
 }
+
+.certs-card .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color, #272338);
+  padding-bottom: 0.75rem;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.certs-card .section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.certs-card .section-icon {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  flex-shrink: 0;
+}
+
+.certs-card .section-title {
+  font-family: var(--font-pixel, monospace);
+  font-size: clamp(0.65rem, 2.2vw, 0.85rem);
+  color: #e8e8c6;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.certs-card .pixel-tag {
+  font-family: var(--font-pixel, monospace);
+  font-size: clamp(0.5rem, 1.5vw, 0.65rem);
+  padding: 0.25rem 0.5rem;
+  background: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  text-align: center;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+    2. CARRUSEL HORIZONTAL Y TARJETAS
+   ========================================================================== */
 
 .certs-horizontal-scroll {
   display: flex;
@@ -22,6 +83,8 @@
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .certs-horizontal-scroll::-webkit-scrollbar {
@@ -46,13 +109,15 @@
   background: #110f18;
   border: 1px solid var(--border-color, #272338);
   border-radius: 0.85rem;
-  min-width: 290px;
-  max-width: 290px;
+  width: 280px;
+  min-width: 280px;
+  max-width: 280px;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  box-sizing: border-box;
   transition:
     border-color 0.25s ease,
     transform 0.25s ease,
@@ -75,17 +140,24 @@
   overflow: hidden;
 }
 
+/* Contenedor adaptado para ajustar el PDF completo sin desbordes */
 .pdf-thumbnail-wrapper {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  position: relative;
   pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .cert-pdf-thumbnail {
   width: 100%;
   height: 100%;
   border: none;
+  pointer-events: none;
+  object-fit: contain;
   overflow: hidden;
 }
 
@@ -123,7 +195,6 @@
   opacity: 0;
   transition: opacity 0.25s ease;
   z-index: 2;
-  overflow: hidden;
 }
 
 .cert-media-preview:hover .cert-overlay,
@@ -149,20 +220,24 @@
   padding: 0.85rem 0.9rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.45rem;
   flex: 1;
+  min-width: 0;
 }
 
 .cert-box-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
 .cert-period {
   font-size: 0.68rem;
   color: #c084fc;
-  font-weight: 500;
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
 .cert-item-title {
@@ -170,11 +245,12 @@
   font-weight: 700;
   color: #ffffff;
   margin: 0;
-  line-height: 1.3;
+  line-height: 1.35;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  word-break: break-word;
 }
 
 .cert-issuer {
@@ -184,50 +260,61 @@
   display: flex;
   align-items: center;
   gap: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* FOOTER ULTRA COMPACTO Y EN UNA SOLA LÍNEA */
+/* ==========================================================================
+    3. FOOTER DE LA TARJETA
+   ========================================================================== */
+
 .cert-footer {
-  padding: 0.55rem 0.85rem;
+  padding: 0.6rem 0.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.35rem;
-  background: rgba(0, 0, 0, 0.18);
-  flex-wrap: nowrap;
-  white-space: nowrap;
+  gap: 0.4rem;
+  background: rgba(0, 0, 0, 0.25);
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 .cert-meta {
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  flex-shrink: 1;
+  flex: 1;
   min-width: 0;
+  overflow: hidden;
 }
 
 .cert-hours-badge,
 .cert-date-badge {
-  font-size: 0.65rem;
+  font-size: 0.625rem;
   color: #94a3b8;
   background: #0b0a10;
-  padding: 0.12rem 0.35rem;
+  padding: 0.15rem 0.35rem;
   border-radius: 0.25rem;
   border: 1px solid var(--border-color, #272338);
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
-/* Botón ultra compacto */
 .cert-view-btn {
   background: rgba(168, 85, 247, 0.12);
   color: #c084fc;
   border: 1px solid rgba(168, 85, 247, 0.3);
   font-size: 0.65rem;
   font-weight: 600;
-  padding: 0.18rem 0.45rem;
+  padding: 0.22rem 0.5rem;
   border-radius: 0.25rem;
   cursor: pointer;
   display: inline-flex;
@@ -235,6 +322,7 @@
   gap: 0.2rem;
   transition: all 0.2s ease;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .cert-view-btn .btn-arrow {
@@ -260,7 +348,7 @@
 }
 
 /* ==========================================================================
-   2. MODAL Y SECCIÓN DE DESCRIPCIÓN DETALLADA
+    4. MODAL DETALLADO Y RESPONSIVIDAD MÓVIL
    ========================================================================== */
 
 .cert-modal-backdrop {
@@ -272,8 +360,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem;
+  padding: 0.75rem;
   animation: fadeIn 0.25s ease-out;
+  box-sizing: border-box;
 }
 
 .cert-modal-container {
@@ -282,21 +371,22 @@
   border-radius: 1rem;
   width: 100%;
   max-width: 820px;
-  max-height: 85vh;
+  max-height: 92vh;
   display: flex;
   flex-direction: column;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
   overflow: hidden;
   animation: scaleUp 0.25s ease-out;
+  box-sizing: border-box;
 }
 
 .cert-modal-header {
-  padding: 1.25rem 1.5rem;
+  padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--border-color, #272338);
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.75rem;
   background: #13111c;
   flex-shrink: 0;
 }
@@ -304,14 +394,16 @@
 .modal-title-group {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
+  min-width: 0;
 }
 
 .modal-cert-title {
-  font-size: 1.15rem;
+  font-size: clamp(0.9rem, 2.5vw, 1.05rem);
   font-weight: 700;
   color: #ffffff;
   margin: 0;
+  word-break: break-word;
 }
 
 .modal-close-btn {
@@ -325,6 +417,7 @@
   transition:
     color 0.2s,
     background 0.2s;
+  flex-shrink: 0;
 }
 
 .modal-close-btn:hover {
@@ -333,42 +426,21 @@
 }
 
 .cert-modal-body {
-  padding: 1.25rem 1.5rem;
+  padding: 0.85rem 1rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 0.85rem;
   flex: 1;
-  scrollbar-width: thin;
-  scrollbar-color: #a855f7 #0b0a10;
-}
-
-.cert-modal-body::-webkit-scrollbar {
-  width: 8px;
-}
-
-.cert-modal-body::-webkit-scrollbar-track {
-  background: #0b0a10;
-  border-radius: 6px;
-  margin: 4px 0;
-}
-
-.cert-modal-body::-webkit-scrollbar-thumb {
-  background: #3b2d54;
-  border-radius: 6px;
-  border: 2px solid #0b0a10;
-}
-
-.cert-modal-body::-webkit-scrollbar-thumb:hover {
-  background: #a855f7;
+  box-sizing: border-box;
 }
 
 .modal-meta-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
   background: #0b0a10;
-  padding: 0.85rem 1rem;
+  padding: 0.75rem 0.85rem;
   border-radius: 0.5rem;
   border: 1px solid var(--border-color, #272338);
   flex-shrink: 0;
@@ -378,7 +450,8 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  word-break: break-word;
 }
 
 .meta-label {
@@ -399,15 +472,15 @@
   background: rgba(17, 15, 24, 0.6);
   border: 1px solid var(--border-color, #272338);
   border-radius: 0.5rem;
-  padding: 0.85rem 1rem;
+  padding: 0.75rem 0.85rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
   flex-shrink: 0;
 }
 
 .description-title {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: #a855f7;
@@ -416,16 +489,16 @@
 }
 
 .modal-description {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: #cbd5e1;
-  line-height: 1.5;
+  line-height: 1.4;
   margin: 0;
 }
 
 .modal-preview-frame {
   position: relative;
   width: 100%;
-  height: 480px;
+  height: 360px;
   background: #0b0a10;
   border-radius: 0.5rem;
   border: 1px solid var(--border-color, #272338);
@@ -436,11 +509,13 @@
   flex-shrink: 0;
 }
 
+/* Contenedor adaptado para ajustar el documento completo en el modal */
 .modal-pdf-crop-wrapper {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  pointer-events: none;
+  position: relative;
+  pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -450,8 +525,14 @@
   width: 100%;
   height: 100%;
   border: none;
-  object-fit: cover;
+  object-fit: contain;
   overflow: hidden;
+}
+
+/* Ocultar barra de desplazamiento en navegadores WebKit */
+.cert-pdf-thumbnail::-webkit-scrollbar,
+.modal-pdf-adapted::-webkit-scrollbar {
+  display: none;
 }
 
 .modal-no-preview {
@@ -465,12 +546,8 @@
   text-align: center;
 }
 
-.modal-no-preview span {
-  font-size: 2rem;
-}
-
 .cert-modal-footer {
-  padding: 1rem 1.5rem;
+  padding: 0.75rem 1rem;
   border-top: 1px solid var(--border-color, #272338);
   display: flex;
   align-items: center;
@@ -484,10 +561,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.55rem 1.1rem;
-  border-radius: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.4rem;
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -516,7 +593,6 @@
   border-color: #9333ea;
 }
 
-/* Keyframes */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -538,61 +614,39 @@
 }
 
 /* ==========================================================================
-   3. ADAPTATIVIDAD RESPONSIVA (MÓVIL & PANTALLAS PEQUEÑAS)
+    5. MEDIA QUERIES PARA PANTALLAS PEQUEÑAS (MÓVIL)
    ========================================================================== */
 
-@media (max-width: 640px) {
-  .certs-card {
-    padding: 1rem;
-    border-radius: 1rem;
-  }
-
-  .cert-box {
-    min-width: 82vw;
-    max-width: 85vw;
-  }
-
+@media (max-width: 580px) {
   .cert-modal-backdrop {
     padding: 0.5rem;
   }
 
   .cert-modal-container {
-    max-height: 92vh;
-    border-radius: 0.75rem;
+    max-height: 95vh;
   }
 
-  .cert-modal-header {
-    padding: 0.85rem 1rem;
+  .cert-box {
+    width: 250px;
+    min-width: 250px;
+    max-width: 250px;
   }
 
-  .modal-cert-title {
-    font-size: 0.95rem;
-  }
-
-  .cert-modal-body {
-    padding: 0.85rem 1rem;
-    gap: 0.85rem;
-  }
-
-  .modal-meta-grid {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-    padding: 0.65rem 0.75rem;
+  .cert-date-badge {
+    display: none;
   }
 
   .modal-preview-frame {
-    height: 260px;
+    height: 220px;
   }
 
   .cert-modal-footer {
-    padding: 0.75rem 1rem;
-    flex-wrap: wrap;
+    flex-direction: column-reverse;
+    gap: 0.5rem;
   }
 
   .cert-btn {
-    flex: 1;
+    width: 100%;
     justify-content: center;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.75rem;
   }
 }

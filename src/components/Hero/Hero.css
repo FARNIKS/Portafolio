@@ -1,16 +1,22 @@
-/* Se elimina el margin-top para evitar duplicar espacio con el contenedor principal */
+/* ==========================================================================
+   1. ESTRUCTURA Y MÁSCARA DE BORDES
+   ========================================================================== */
+
 .hero-card {
   position: relative;
   overflow: hidden;
   margin-top: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .hero-glow {
   position: absolute;
   top: -40%;
   right: -10%;
-  width: 350px;
-  height: 350px;
+  width: clamp(180px, 40vw, 350px);
+  height: clamp(180px, 40vw, 350px);
   background: radial-gradient(circle, var(--purple-glow) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
@@ -22,36 +28,76 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: clamp(1rem, 3vw, 2rem);
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .hero-info-container {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.75rem;
   flex: 1;
+  min-width: 0;
+  width: 100%;
 }
+
+/* ==========================================================================
+   2. FIX DEL PIXEL TAG Y GRUPO DE BADGES
+   ========================================================================== */
 
 .hero-badge-group {
   display: flex;
   align-items: center;
+  width: 100%;
+  min-width: 0;
 }
 
-/* Contenedores Internos */
-.hero-title-box {
+.hero-badge-group .pixel-tag,
+.pixel-tag {
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: clamp(0.5rem, 1.8vw, 0.65rem);
+  line-height: 1.4;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  text-align: center;
+  max-width: 100%;
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 0.3rem 0.6rem;
+}
+
+/* ==========================================================================
+   3. TARJETAS INTERNAS Y TEXTOS
+   ========================================================================== */
+
+.hero-title-box,
+.hero-subtitle-box {
   background: var(--bg-inner-card);
   border: 1px solid var(--border-color);
-  padding: 1rem 1.25rem;
+  padding: clamp(0.75rem, 2.5vw, 1.15rem);
   border-radius: 0.85rem;
   box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.03);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.hero-subtitle-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .hero-title {
-  font-size: 1.75rem;
+  font-size: clamp(1.15rem, 4vw, 1.75rem);
   font-weight: 700;
   color: var(--text-main);
-  line-height: 1.2;
+  line-height: 1.25;
   margin: 0;
 }
 
@@ -59,47 +105,54 @@
   color: var(--purple-accent);
 }
 
-.hero-subtitle-box {
-  background: var(--bg-inner-card);
-  border: 1px solid var(--border-color);
-  padding: 1.15rem 1.25rem;
-  border-radius: 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
 .hero-role-title {
-  font-size: 0.95rem;
+  font-size: clamp(0.85rem, 2.2vw, 0.95rem);
   font-weight: 600;
   color: var(--purple-light);
   margin: 0;
 }
 
 .hero-description {
-  font-size: 0.875rem;
+  font-size: clamp(0.775rem, 1.8vw, 0.875rem);
   color: var(--text-muted);
-  line-height: 1.55;
+  line-height: 1.5;
   margin: 0;
 }
 
-/* Botones de Acción */
+/* ==========================================================================
+   4. BOTONES DE ACCIÓN
+   ========================================================================== */
+
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
   margin-top: 0.25rem;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.btn-hero-primary,
+.btn-hero-secondary {
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  font-size: clamp(0.75rem, 1.8vw, 0.825rem);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .btn-hero-primary {
   background: var(--purple-accent);
   color: #ffffff;
-  padding: 0.6rem 1.25rem;
-  border-radius: 0.5rem;
-  font-size: 0.825rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s ease;
   box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
 }
 
@@ -113,12 +166,6 @@
   background: var(--bg-inner-card);
   color: var(--text-main);
   border: 1px solid var(--border-color);
-  padding: 0.6rem 1.25rem;
-  border-radius: 0.5rem;
-  font-size: 0.825rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s ease;
 }
 
 .btn-hero-secondary:hover {
@@ -126,12 +173,16 @@
   color: var(--purple-accent);
 }
 
-/* Avatar Frame */
+/* ==========================================================================
+   5. AVATAR RESPONSIVO (TAMAÑO AUMENTADO)
+   ========================================================================== */
+
 .hero-avatar-container {
   flex-shrink: 0;
   display: flex;
   justify-content: center;
   align-items: center;
+  min-width: 0;
 }
 
 .hero-avatar-frame {
@@ -139,30 +190,44 @@
   background: var(--bg-inner-card);
   border: 1px solid var(--border-color);
   border-radius: 50%;
-  box-shadow: 0 0 25px rgba(168, 85, 247, 0.2);
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.25);
 }
 
 .hero-avatar {
-  width: 140px;
-  height: 140px;
+  width: clamp(110px, 22vw, 190px);
+  height: clamp(110px, 22vw, 190px);
   border-radius: 50%;
   object-fit: cover;
   display: block;
 }
 
-/* Adaptación Móvil */
+/* ==========================================================================
+   6. MEDIA QUERIES
+   ========================================================================== */
+
 @media (max-width: 900px) {
   .hero-wrapper {
-    flex-direction: column-reverse;
+    flex-direction: column-reverse; /* Hace que el avatar quede arriba en móvil */
     text-align: center;
   }
 
-  .hero-badge-group,
-  .hero-actions {
+  .hero-badge-group {
     justify-content: center;
   }
 
-  .hero-title {
-    font-size: 1.4rem;
+  .hero-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .btn-hero-primary,
+  .btn-hero-secondary {
+    width: 100%;
   }
 }

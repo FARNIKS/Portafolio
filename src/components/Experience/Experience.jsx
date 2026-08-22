@@ -45,19 +45,20 @@ export const Experience = () => {
                 }}
                 aria-expanded={isExpanded}
               >
-                <div className="title-with-period">
+                <div className="experience-header-main">
                   <h3 className="experience-role">{exp.role}</h3>
-                  <span className="experience-period">{exp.period}</span>
+
+                  <div className="experience-meta-group">
+                    <span className="experience-company">{exp.company}</span>
+                    <span className="experience-period">{exp.period}</span>
+                  </div>
                 </div>
 
-                <div className="experience-header-right">
-                  <span className="experience-company">{exp.company}</span>
-                  <span
-                    className={`toggle-expand-icon ${isExpanded ? "is-active" : ""}`}
-                  >
-                    ▼
-                  </span>
-                </div>
+                <span
+                  className={`toggle-expand-icon ${isExpanded ? "is-active" : ""}`}
+                >
+                  ▼
+                </span>
               </div>
 
               {isExpanded && (
