@@ -108,7 +108,7 @@ export const Navbar = () => {
 
             {/* Botón de CV al final */}
             <a
-              href="src/assets/Hoja de vida Miguel Jimenez.pdf"
+              href="/assets/Hoja de vida Miguel Jimenez.pdf"
               download
               className="navbar-btn"
               onClick={closeMenu}

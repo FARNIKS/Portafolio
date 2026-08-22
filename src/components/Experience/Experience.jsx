@@ -1,53 +1,90 @@
-import React from "react";
+import React, { useState } from "react";
 import { experiencesData } from "../../data/portfolioData";
 import "./Experience.css";
 
 export const Experience = () => {
+  const [expandedIndex, setExpandedIndex] = useState(0);
+
+  const toggleExperience = (index) => {
+    setExpandedIndex(expandedIndex === index ? null : index);
+  };
+
   return (
     <section className="experience-wrapper-card col-span-12" id="experience">
       <div className="experience-section-header">
         <div className="experience-title-group">
           <span className="experience-icon">💼</span>
-          <h2 className="experience-main-title">Experiencia Profesional</h2>
+          <h3 className="experience-main-title">Experiencia Profesional</h3>
         </div>
-        <span className="pixel-tag">TRAYECTORIA</span>
+        <span className="pixel-tag">
+          {experiencesData.length} Seleccionadas
+        </span>
       </div>
 
-      <div className="experience-timeline">
-        {experiencesData.map((exp, index) => (
-          <article key={index} className="experience-item">
-            {/* Punto indicador sobre la línea vertical */}
-            <div className="experience-dot"></div>
+      <div className="experience-grid">
+        {experiencesData.map((exp, index) => {
+          const isExpanded = expandedIndex === index;
 
-            {/* Tarjeta contenedora de la experiencia */}
-            <div className="experience-inner-card">
-              <div className="experience-card-header">
-                <div className="experience-role-group">
+          return (
+            <article
+              key={index}
+              className={`experience-inner-card ${
+                isExpanded ? "is-expanded" : "is-collapsed"
+              }`}
+            >
+              <div
+                className="experience-title-header"
+                onClick={() => toggleExperience(index)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggleExperience(index);
+                  }
+                }}
+                aria-expanded={isExpanded}
+              >
+                <div className="title-with-period">
                   <h3 className="experience-role">{exp.role}</h3>
-                  <span className="experience-company">{exp.company}</span>
+                  <span className="experience-period">{exp.period}</span>
                 </div>
-                <span className="experience-period">{exp.period}</span>
-              </div>
 
-              <ul className="experience-achievements">
-                {exp.achievements.map((item, idx) => (
-                  <li key={idx} className="experience-achievement-item">
-                    <span className="experience-bullet">•</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="experience-tags-flex">
-                {exp.tags.map((tag, idx) => (
-                  <span key={idx} className="experience-tag">
-                    {tag}
+                <div className="experience-header-right">
+                  <span className="experience-company">{exp.company}</span>
+                  <span
+                    className={`toggle-expand-icon ${isExpanded ? "is-active" : ""}`}
+                  >
+                    ▼
                   </span>
-                ))}
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+
+              {isExpanded && (
+                <div className="experience-content-body">
+                  <div className="experience-info">
+                    <ul className="experience-achievements">
+                      {exp.achievements.map((item, idx) => (
+                        <li key={idx} className="experience-achievement-item">
+                          <span className="experience-bullet">•</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="experience-tags-flex">
+                      {exp.tags.map((tag, idx) => (
+                        <span key={idx} className="experience-tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
     </section>
   );
