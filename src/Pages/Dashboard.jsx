@@ -9,6 +9,21 @@ import { Certs } from "../components/Certs/Certs";
 import { aboutData } from "../data/portfolioData";
 
 export const Dashboard = () => {
+  // Número de WhatsApp formateado con código de país (57)
+  const whatsappNumber = "573229020818";
+  const whatsappMessage = encodeURIComponent(
+    "Hola Miguel, vi tu portafolio y me gustaría hablar contigo sobre un proyecto.",
+  );
+
+  // Enlace mailto nativo con asunto y cuerpo predeterminados
+  const emailSubject = encodeURIComponent(
+    "Propuesta de Proyecto / Contacto desde Portafolio",
+  );
+  const emailBody = encodeURIComponent(
+    "Hola Miguel,\n\nMe gustaría ponerme en contacto contigo para hablar sobre...\n\nSaludos!",
+  );
+  const mailtoLink = `mailto:migueljimenez021405@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+
   return (
     <div className="dashboard-container">
       <Navbar />
@@ -61,18 +76,29 @@ export const Dashboard = () => {
         <Projects />
         <Certs />
 
+        {/* Sección de Contacto Actualizada */}
         <section className="bento-card contact-card col-span-12" id="contact">
           <div className="contact-header">
             <span className="pixel-tag">DISPONIBLE</span>
             <h3 className="contact-heading">¿Hablamos de un proyecto?</h3>
           </div>
           <div className="contact-buttons">
-            <a
-              href="mailto:migueljimenez021405@gmail.com"
-              className="contact-btn"
-            >
+            {/* Botón de Enviar Correo (Nativo) */}
+            <a href={mailtoLink} className="contact-btn">
               ✉️ Enviar Correo
             </a>
+
+            {/* Botón de WhatsApp Directo */}
+            <a
+              href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+              target="_blank"
+              rel="noreferrer"
+              className="contact-btn whatsapp-btn"
+            >
+              💬 WhatsApp
+            </a>
+
+            {/* Botón de GitHub */}
             <a
               href="https://github.com/FARNIKS"
               target="_blank"
