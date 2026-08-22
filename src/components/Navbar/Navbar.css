@@ -1,9 +1,12 @@
+/* ==========================================================================
+   ESTILOS GENERALES (DESKTOP)
+   ========================================================================== */
 .navbar-header {
   position: fixed;
   top: 1.25rem;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 100;
+  z-index: 1000;
   width: 90%;
   max-width: 950px;
   transition: all 0.3s ease;
@@ -20,6 +23,7 @@
   border: 1px solid rgba(168, 85, 247, 0.25);
   border-radius: 9999px;
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  position: relative;
 }
 
 .navbar-header.scrolled .navbar-container {
@@ -34,10 +38,17 @@
   font-weight: 800;
   color: #ffffff;
   text-decoration: none;
+  z-index: 1001;
 }
 
 .navbar-brand span {
-  color: var(--purple-accent);
+  color: var(--purple-accent, #a855f7);
+}
+
+.navbar-collapse {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
 }
 
 .navbar-nav {
@@ -55,13 +66,19 @@
 }
 
 .navbar-link:hover {
-  color: var(--purple-accent);
+  color: var(--purple-accent, #a855f7);
 }
 
-.navbar-socials {
+.navbar-actions {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 1rem;
+}
+
+.navbar-icons-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 .navbar-icon-link {
@@ -70,7 +87,7 @@
   justify-content: center;
   color: #cbd5e1;
   transition: all 0.2s ease;
-  padding: 0.25rem;
+  padding: 0.35rem;
   border-radius: 50%;
 }
 
@@ -80,31 +97,143 @@
 }
 
 .navbar-icon-link:hover {
-  color: var(--purple-accent);
+  color: var(--purple-accent, #a855f7);
   transform: translateY(-2px);
 }
 
 .navbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: rgba(168, 85, 247, 0.1);
-  color: var(--purple-accent);
-  border: 1px solid var(--purple-accent);
-  padding: 0.35rem 0.9rem;
+  color: var(--purple-accent, #a855f7);
+  border: 1px solid var(--purple-accent, #a855f7);
+  padding: 0.4rem 1rem;
   border-radius: 9999px;
   font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .navbar-btn:hover {
-  background: var(--purple-accent);
+  background: var(--purple-accent, #a855f7);
   color: #ffffff;
   box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
 }
 
-@media (max-width: 640px) {
-  .navbar-nav,
+/* Botón Hamburguesa */
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+
+.hamburger-bar {
+  width: 100%;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: all 0.3s ease-in-out;
+}
+
+.navbar-toggle.active .hamburger-bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+  background-color: var(--purple-accent, #a855f7);
+}
+
+.navbar-toggle.active .hamburger-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggle.active .hamburger-bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+  background-color: var(--purple-accent, #a855f7);
+}
+
+/* ==========================================================================
+   ESTILOS RESPONSIVOS PARA MÓVIL (< 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .navbar-header {
+    top: 0.75rem;
+    width: 92%;
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+
+  .navbar-collapse {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(13, 11, 20, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    gap: 1.25rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .navbar-collapse.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .navbar-nav {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.85rem;
+  }
+
+  .navbar-link {
+    font-size: 0.95rem;
+    padding: 0.4rem 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .navbar-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Redes sociales juntas en 1 fila */
+  .navbar-icons-group {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  /* Botón de CV abajo de todo ocupando el ancho completo */
   .navbar-btn {
-    display: none;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
   }
 }

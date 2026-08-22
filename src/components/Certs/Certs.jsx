@@ -251,7 +251,7 @@ export const Certs = () => {
                   className="cert-btn download-btn"
                 >
                   <span className="btn-icon">📥</span>
-                  <span>Abrir / Descargar PDF</span>
+                  <span>Descargar PDF</span>
                 </a>
               )}
             </div>
