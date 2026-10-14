@@ -199,6 +199,18 @@ export const certificatesData = [
     pdf: "",
   },
   {
+    id: "20",
+    badge: "DESARROLLO CON IA",
+    period: "2026",
+    title: "Curso de Desarrollo con IA Gratis - El Nuevo Programador.",
+    issuer: "Código Facilito",
+    hours: "4h",
+    issueDate: "02 Oct 2026",
+    description:
+      "Desarrollador enfocado en IA con Spec-Driven Development (SDD), agentes y skills para código limpio.",
+    pdf: "/assets/certs/Certificado-Miguel-Jimenez-Fajardo-p8gw8qxt.pdf",
+  },
+  {
     id: "2",
     badge: "Programa Completo",
     period: "2024",
