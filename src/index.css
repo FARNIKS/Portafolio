@@ -1,8 +1,31 @@
-@import "./styles/globals.css";
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
 
-/* Reset básico */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@theme {
+  --font-pixel: "Press Start 2P", monospace;
+  --font-sans: "Space Grotesk", sans-serif;
+  
+  --color-bg-main: #09080e;
+  --color-bg-card: #13111c;
+  --color-bg-inner-card: #110f18;
+  --color-border-color: #272338;
+  --color-purple-accent: #a855f7;
+  --color-purple-light: #c084fc;
+  --color-text-main: #f1f5f9;
+  --color-text-muted: #94a3b8;
+}
+
+@layer base {
+  body {
+    @apply bg-[#09080e] text-[#f1f5f9] font-sans antialiased;
+  }
+}
+
+/* Keep some of the custom styles if needed, but we'll move most to Tailwind */
+:root {
+  --nav-height: clamp(60px, 8vh, 80px);
+}
+
+[id] {
+  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
 }

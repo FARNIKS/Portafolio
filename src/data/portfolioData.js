@@ -1,5 +1,14 @@
 // src/data/portfolioData.js
 
+export const contactData = {
+  email: "migueljimenez021405@gmail.com",
+  whatsappNumber: "573229020818",
+  whatsappMessage: "Hola Miguel, vi tu portafolio y me gustaría hablar contigo sobre un proyecto.",
+  githubUrl: "https://github.com/FARNIKS",
+  linkedinUrl: "https://www.linkedin.com/in/miguel-angel-jimenez-fajardo",
+  cvUrl: "/assets/Hoja de vida Miguel Jimenez.pdf",
+};
+
 export const heroData = {
   statusTag: "DISPONIBLE PARA OPORTUNIDADES",
   name: "Miguel Ángel",
@@ -19,22 +28,22 @@ export const aboutData = {
     {
       title: "Full Stack",
       text: "Laravel 12, React.js & Spring Boot",
-      colorClass: "text-blue",
+      colorClass: "text-blue-400",
     },
     {
       title: "Bases de Datos",
       text: "SQL Server 2025 & Firebase",
-      colorClass: "text-indigo",
+      colorClass: "text-indigo-400",
     },
     {
       title: "Despliegue & Security",
       text: "IIS, LDAP & Active Directory",
-      colorClass: "text-purple",
+      colorClass: "text-purple-400",
     },
     {
       title: "IA & Productividad",
       text: "Prompt Engineering & GitFlow",
-      colorClass: "text-emerald",
+      colorClass: "text-emerald-400",
     },
   ],
 };
@@ -189,6 +198,7 @@ export const skillCategories = [
 export const certificatesData = [
   {
     id: "1",
+    category: "General",
     badge: "Título Tecnológico",
     period: "2024 2026",
     title: "Tecnólogo en Análisis y Desarrollo de Software (ADSO) ",
@@ -196,10 +206,11 @@ export const certificatesData = [
     issueDate: "2026",
     description:
       "Formación integral en elicitación de requisitos, modelado UML, arquitectura de software, bases de datos relacionales, desarrollo web full stack y pruebas de software.",
-    pdf: "",
+    pdf: "/assets/certs/Certificado tecnologo.pdf",
   },
   {
     id: "20",
+    category: "General",
     badge: "DESARROLLO CON IA",
     period: "2026",
     title: "Curso de Desarrollo con IA Gratis - El Nuevo Programador.",
@@ -212,6 +223,7 @@ export const certificatesData = [
   },
   {
     id: "2",
+    category: "Frontend",
     badge: "Programa Completo",
     period: "2024",
     title: "Programa Front-End G6 - ONE",
@@ -225,6 +237,7 @@ export const certificatesData = [
   },
   {
     id: "3",
+    category: "Backend",
     badge: "Programa Completo",
     period: "2023",
     title: "Programa Java G5 - ONE",
@@ -238,6 +251,7 @@ export const certificatesData = [
   },
   {
     id: "4",
+    category: "Frontend",
     badge: "Especialización",
     period: "2024",
     title: "Formación Front-End G6 - ONE",
@@ -251,6 +265,7 @@ export const certificatesData = [
   },
   {
     id: "5",
+    category: "Frontend",
     badge: "Especialización",
     period: "2024",
     title: "Formación React G6 - ONE",
@@ -264,6 +279,7 @@ export const certificatesData = [
   },
   {
     id: "6",
+    category: "Frontend",
     badge: "Especialización",
     period: "2024",
     title: "Formación Explora React con JavaScript",
@@ -277,6 +293,7 @@ export const certificatesData = [
   },
   {
     id: "7",
+    category: "Backend",
     badge: "Especialización",
     period: "2023",
     title: "Formación Java y Spring Boot G5 - ONE",
@@ -290,6 +307,7 @@ export const certificatesData = [
   },
   {
     id: "8",
+    category: "Backend",
     badge: "Especialización",
     period: "2023",
     title: "Formación Java Orientado a Objetos G5 - ONE",
@@ -303,6 +321,7 @@ export const certificatesData = [
   },
   {
     id: "9",
+    category: "Backend",
     badge: "Especialización",
     period: "2023",
     title: "Formación SQL con MySQL Server de Oracle - ONE",
@@ -316,6 +335,7 @@ export const certificatesData = [
   },
   {
     id: "10",
+    category: "Backend",
     badge: "Formación Técnica",
     period: "2023",
     title: "Formación Integre Aplicaciones Java con Base de Datos",
@@ -329,6 +349,7 @@ export const certificatesData = [
   },
   {
     id: "11",
+    category: "Backend",
     badge: "Formación Técnica",
     period: "2023",
     title: "Formación Java y Spring Boot",
@@ -342,6 +363,7 @@ export const certificatesData = [
   },
   {
     id: "12",
+    category: "Backend",
     badge: "Formación Técnica",
     period: "2023",
     title: "Formación SQL con MySQL",
@@ -355,6 +377,7 @@ export const certificatesData = [
   },
   {
     id: "13",
+    category: "General",
     badge: "Fundamentos",
     period: "2024",
     title: "Formación Principiante en Programación G6 - ONE",
@@ -368,6 +391,7 @@ export const certificatesData = [
   },
   {
     id: "14",
+    category: "Frontend",
     badge: "Fundamentos",
     period: "2024",
     title: "Formación Lógica de Programación con JavaScript",
@@ -381,6 +405,7 @@ export const certificatesData = [
   },
   {
     id: "15",
+    category: "General",
     badge: "Desarrollo Personal",
     period: "2024",
     title: "Formación Desarrollo Personal G6 - ONE",
@@ -394,6 +419,7 @@ export const certificatesData = [
   },
   {
     id: "16",
+    category: "Frontend",
     badge: "Curso Profesional",
     period: "2025",
     title: "Curso Profesional de JavaScript",
@@ -407,6 +433,7 @@ export const certificatesData = [
   },
   {
     id: "17",
+    category: "Backend",
     badge: "Curso Profesional",
     period: "2025",
     title: "Curso de Python Profesional",
@@ -420,6 +447,7 @@ export const certificatesData = [
   },
   {
     id: "18",
+    category: "General",
     badge: "Curso Profesional",
     period: "2025",
     title: "Curso Profesional de Git",
@@ -433,6 +461,7 @@ export const certificatesData = [
   },
   {
     id: "19",
+    category: "General",
     badge: "Curso Profesional",
     period: "2025",
     title: "Curso a Fondo de GitHub",

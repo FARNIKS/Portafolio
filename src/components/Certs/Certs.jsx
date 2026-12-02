@@ -1,11 +1,26 @@
-// src/components/Certs/Certs.jsx
-
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { certificatesData } from "../../data/portfolioData";
-import "./Certs.css";
+import { ScrollText, Award, Calendar, Building2, Download, X, Filter } from "lucide-react";
 
 export const Certs = () => {
   const [selectedCert, setSelectedCert] = useState(null);
+  const [activeCategory, setActiveCategory] = useState("Todos");
+
+  // Define categories based on data
+  const categories = useMemo(() => {
+    const cats = new Set(["Todos"]);
+    certificatesData.forEach(cert => {
+      if (cert.category) cats.add(cert.category);
+    });
+    return Array.from(cats);
+  }, []);
+
+  // Filtered certificates
+  const filteredCerts = useMemo(() => {
+    if (activeCategory === "Todos") return certificatesData;
+    return certificatesData.filter(cert => cert.category === activeCategory);
+  }, [activeCategory]);
 
   const closeModal = useCallback(() => {
     setSelectedCert(null);
@@ -28,229 +43,190 @@ export const Certs = () => {
   }, [selectedCert, closeModal]);
 
   return (
-    <div className="section-card-wrapper certs-card" id="certs">
-      {/* Encabezado Dashboard */}
-      <div className="section-header">
-        <div className="section-title-group">
-          <span className="section-icon" role="img" aria-label="Certificados">
-            📜
-          </span>
-          <h3 className="section-title">Formación & Acreditaciones</h3>
+    <section className="bg-[#13111c] border border-[#272338] rounded-3xl p-6 md:p-8 shadow-xl" id="certs">
+      <div className="flex flex-wrap justify-between items-center mb-8 gap-4 border-b border-[#272338] pb-4">
+        <div className="flex items-center gap-3">
+          <Award className="text-purple-500" size={24} />
+          <h3 className="font-['Press_Start_2P'] text-xs md:text-sm text-[#e8e8c6] uppercase tracking-wider">
+            Formación & Acreditaciones
+          </h3>
         </div>
-        <span className="pixel-tag">
-          {certificatesData?.length || 0} Certificados
-        </span>
+        <div className="flex items-center gap-2 text-[#94a3b8] text-xs font-medium">
+          <Filter size={14} />
+          <span>{certificatesData.length} Certificados totales</span>
+        </div>
       </div>
 
-      {/* Scroll Horizontal de Cards */}
-      <div className="certs-horizontal-scroll">
-        {certificatesData && certificatesData.length > 0 ? (
-          certificatesData.map((cert, index) => {
-            const keyId = cert.id || `cert-${index}`;
-            const pdfUrl = cert.pdf ? encodeURI(cert.pdf) : null;
+      {/* Tabs / Filter Bar */}
+      <div className="flex flex-wrap gap-2 mb-8">
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            onClick={() => setActiveCategory(cat)}
+            className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 ${
+              activeCategory === cat
+                ? "bg-purple-600 text-white shadow-lg shadow-purple-500/30"
+                : "bg-[#110f18] text-[#94a3b8] border border-[#272338] hover:border-purple-500/50"
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
 
-            return (
-              <div key={keyId} className="cert-box">
-                {/* Previsualización en Card */}
-                <div
-                  className="cert-media-preview"
-                  onClick={() => openModal(cert)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => e.key === "Enter" && openModal(cert)}
-                >
-                  {pdfUrl ? (
-                    <div className="pdf-thumbnail-wrapper">
-                      <iframe
-                        src={`${pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
-                        title={`Vista previa de ${cert.title}`}
-                        className="cert-pdf-thumbnail"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : (
-                    <div className="cert-img-fallback">
-                      <span className="fallback-icon">📄</span>
-                      <span className="fallback-text">PDF no disponible</span>
-                    </div>
-                  )}
-                  <div className="cert-overlay">
-                    <span className="overlay-btn">
-                      <span className="btn-icon">👁️</span> Vista Previa
-                    </span>
-                  </div>
+      {/* Certificates Grid */}
+      <motion.div 
+        layout
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
+        <AnimatePresence mode="popLayout">
+          {filteredCerts.map((cert) => (
+            <motion.div
+              key={cert.id || cert.title}
+              layout
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.2 }}
+              className="bg-[#110f18] border border-[#272338] rounded-2xl p-6 flex flex-col justify-between hover:border-purple-500/50 transition-all group"
+            >
+              <div className="space-y-4">
+                <div className="flex justify-between items-start">
+                  <span className="text-[10px] font-bold px-2 py-1 bg-purple-500/10 text-purple-400 rounded uppercase">
+                    {cert.badge || "Certificado"}
+                  </span>
+                  <span className="text-[10px] text-[#94a3b8] flex items-center gap-1">
+                    <Calendar size={12} /> {cert.period}
+                  </span>
                 </div>
 
-                {/* Detalles de Card */}
-                <div className="cert-content">
-                  <div className="cert-box-top">
-                    <span className="pixel-tag">
-                      {cert.badge || "Certificado"}
-                    </span>
-                    {cert.period && (
-                      <span className="cert-period">{cert.period}</span>
-                    )}
-                  </div>
-
-                  <h4 className="cert-item-title" title={cert.title}>
+                <div>
+                  <h4 className="text-lg font-bold text-[#f1f5f9] leading-tight mb-2 group-hover:text-purple-400 transition-colors">
                     {cert.title}
                   </h4>
-
-                  <p className="cert-issuer">
-                    <span className="issuer-icon">🏛️</span> {cert.issuer}
-                  </p>
-                </div>
-
-                {/* Footer Card */}
-                <div className="cert-footer">
-                  <div className="cert-meta">
-                    {cert.hours && (
-                      <span className="cert-hours-badge">⏱️ {cert.hours}</span>
-                    )}
-                    {cert.issueDate && (
-                      <span className="cert-date-badge">
-                        📅 {cert.issueDate}
-                      </span>
-                    )}
+                  <div className="flex items-center gap-2 text-[#94a3b8] text-sm">
+                    <Building2 size={14} className="text-purple-500/70" />
+                    <span>{cert.issuer}</span>
                   </div>
-
-                  <button
-                    type="button"
-                    className="cert-view-btn"
-                    onClick={() => openModal(cert)}
-                    aria-label={`Ver detalles de ${cert.title}`}
-                  >
-                    <span>Detalles</span>
-                    <span className="btn-arrow">→</span>
-                  </button>
                 </div>
               </div>
-            );
-          })
-        ) : (
-          <p className="no-certs-msg">No hay certificados disponibles.</p>
-        )}
-      </div>
 
-      {/* Modal Completo */}
-      {selectedCert && (
-        <div
-          className="cert-modal-backdrop"
-          onClick={closeModal}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-cert-title"
-        >
-          <div
-            className="cert-modal-container"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Header Modal */}
-            <div className="cert-modal-header">
-              <div className="modal-title-group">
-                <span className="pixel-tag">
-                  {selectedCert.badge || "Acreditación"}
-                </span>
-                <h3 className="modal-cert-title" id="modal-cert-title">
-                  {selectedCert.title}
-                </h3>
-              </div>
               <button
-                type="button"
-                className="modal-close-btn"
-                onClick={closeModal}
-                aria-label="Cerrar modal"
+                onClick={() => openModal(cert)}
+                className="mt-6 w-full py-2 bg-[#272338] hover:bg-purple-600 text-[#f1f5f9] rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2"
               >
-                ✕
+                <ScrollText size={16} />
+                Ver Detalles
               </button>
-            </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
 
-            {/* Cuerpo del Modal */}
-            <div className="cert-modal-body">
-              <div className="modal-meta-grid">
-                <div className="meta-item">
-                  <span className="meta-label">Emisor:</span>
-                  <span className="meta-value">{selectedCert.issuer}</span>
-                </div>
-
-                {selectedCert.issueDate && (
-                  <div className="meta-item">
-                    <span className="meta-label">Expedido:</span>
-                    <span className="meta-value">{selectedCert.issueDate}</span>
-                  </div>
-                )}
-
-                {selectedCert.credentialId && (
-                  <div className="meta-item">
-                    <span className="meta-label">ID Credencial:</span>
-                    <span className="meta-value code-font">
-                      {selectedCert.credentialId}
-                    </span>
-                  </div>
-                )}
-
-                {selectedCert.hours && (
-                  <div className="meta-item">
-                    <span className="meta-label">Intensidad:</span>
-                    <span className="meta-value">{selectedCert.hours}</span>
-                  </div>
-                )}
-              </div>
-
-              {selectedCert.description && (
-                <div className="modal-description-box">
-                  <h5 className="description-title">
-                    Acerca de esta acreditación
-                  </h5>
-                  <p className="modal-description">
-                    {selectedCert.description}
-                  </p>
-                </div>
-              )}
-
-              <div className="modal-preview-frame">
-                {selectedCert.pdf ? (
-                  <div className="modal-pdf-crop-wrapper">
-                    <iframe
-                      src={`${encodeURI(selectedCert.pdf)}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
-                      className="modal-pdf-adapted"
-                      title={`Documento PDF de ${selectedCert.title}`}
-                    />
-                  </div>
-                ) : (
-                  <div className="modal-no-preview">
-                    <span>📄</span>
-                    <p>Documento PDF no disponible</p>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Footer Modal */}
-            <div className="cert-modal-footer">
-              <button
-                type="button"
-                className="cert-btn secondary-btn"
-                onClick={closeModal}
-              >
-                Cerrar
-              </button>
-
-              {selectedCert.pdf && (
-                <a
-                  href={encodeURI(selectedCert.pdf)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cert-btn download-btn"
-                >
-                  <span className="btn-icon">📥</span>
-                  <span>Ver / Descargar PDF</span>
-                </a>
-              )}
-            </div>
-          </div>
+      {/* Empty State */}
+      {filteredCerts.length === 0 && (
+        <div className="text-center py-12 text-[#94a3b8]">
+          No se encontraron certificados en esta categoría.
         </div>
       )}
-    </div>
+
+      {/* Modal */}
+      <AnimatePresence>
+        {selectedCert && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            onClick={closeModal}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="bg-[#13111c] border border-[#272338] w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="sticky top-0 bg-[#13111c]/90 backdrop-blur-md p-6 border-b border-[#272338] flex justify-between items-center z-10">
+                <div className="pr-4">
+                  <span className="text-[10px] font-bold px-2 py-1 bg-purple-500/10 text-purple-400 rounded uppercase mb-2 inline-block">
+                    {selectedCert.badge || "Acreditación"}
+                  </span>
+                  <h3 className="text-xl md:text-2xl font-bold text-[#f1f5f9]">{selectedCert.title}</h3>
+                </div>
+                <button onClick={closeModal} className="p-2 hover:bg-white/10 rounded-full transition-colors">
+                  <X size={24} />
+                </button>
+              </div>
+
+              <div className="p-6 md:p-8 space-y-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div className="space-y-1">
+                    <p className="text-xs text-[#94a3b8] uppercase tracking-wider">Emisor</p>
+                    <p className="text-[#f1f5f9] font-medium flex items-center gap-2"><Building2 size={16} className="text-purple-500"/> {selectedCert.issuer}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-xs text-[#94a3b8] uppercase tracking-wider">Fecha</p>
+                    <p className="text-[#f1f5f9] font-medium flex items-center gap-2"><Calendar size={16} className="text-purple-500"/> {selectedCert.issueDate || selectedCert.period}</p>
+                  </div>
+                  {selectedCert.hours && (
+                    <div className="space-y-1">
+                      <p className="text-xs text-[#94a3b8] uppercase tracking-wider">Intensidad</p>
+                      <p className="text-[#f1f5f9] font-medium">{selectedCert.hours}</p>
+                    </div>
+                  )}
+                  {selectedCert.credentialId && (
+                    <div className="space-y-1">
+                      <p className="text-xs text-[#94a3b8] uppercase tracking-wider">ID Credencial</p>
+                      <p className="text-[#f1f5f9] font-mono text-sm">{selectedCert.credentialId}</p>
+                    </div>
+                  )}
+                </div>
+
+                {selectedCert.description && (
+                  <div className="space-y-3">
+                    <h4 className="text-lg font-semibold text-[#f1f5f9]">Descripción</h4>
+                    <p className="text-[#94a3b8] leading-relaxed">{selectedCert.description}</p>
+                  </div>
+                )}
+
+                {selectedCert.pdf && (
+                  <div className="space-y-4">
+                    <h4 className="text-lg font-semibold text-[#f1f5f9]">Vista Previa</h4>
+                    <div className="aspect-video w-full bg-[#110f18] rounded-xl border border-[#272338] overflow-hidden">
+                      <iframe
+                        src={`${encodeURI(selectedCert.pdf)}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
+                        className="w-full h-full"
+                        title="PDF Preview"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                  <button
+                    onClick={closeModal}
+                    className="flex-1 py-3 bg-[#272338] hover:bg-[#332e42] text-[#f1f5f9] rounded-xl font-semibold transition-all"
+                  >
+                    Cerrar
+                  </button>
+                  {selectedCert.pdf && (
+                    <a
+                      href={encodeURI(selectedCert.pdf)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2"
+                    >
+                      <Download size={18} />
+                      Descargar PDF
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
   );
 };

@@ -3,7 +3,7 @@ import Dashboard from "./Pages/Dashboard";
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#0d0c12] text-[#e2e8f0] selection:bg-[#8b5cf6] selection:text-white">
+    <div className="min-h-screen bg-[#09080e] text-[#f1f5f9] selection:bg-purple-500 selection:text-white">
       <Dashboard />
     </div>
   );
