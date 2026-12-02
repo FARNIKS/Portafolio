@@ -57,14 +57,17 @@ const ImageCarousel = ({ images, title }) => {
 };
 
 export const Projects = () => {
-  const [expandedIndex, setExpandedIndex] = useState(null);
+  const [expandedIndex, setExpandedIndex] = useState(0);
 
   const toggleProject = (index) => {
     setExpandedIndex(expandedIndex === index ? null : index);
   };
 
   return (
-    <section className="bg-[#13111c] border border-[#272338] rounded-3xl p-6 md:p-8 shadow-xl" id="projects">
+    <section
+      className="bg-[#13111c] border border-[#272338] rounded-3xl p-6 md:p-8 shadow-xl"
+      id="projects"
+    >
       <div className="flex flex-wrap justify-between items-center mb-8 gap-4 border-b border-[#272338] pb-4">
         <div className="flex items-center gap-3">
           <Layers className="text-purple-500" size={24} />
@@ -90,7 +93,9 @@ export const Projects = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className={`bg-[#110f18] border rounded-2xl overflow-hidden transition-all duration-500 ${
-                isExpanded ? "border-purple-500/50 shadow-2xl shadow-purple-500/10" : "border-[#272338]"
+                isExpanded
+                  ? "border-purple-500/50 shadow-2xl shadow-purple-500/10"
+                  : "border-[#272338]"
               }`}
             >
               <div
@@ -136,7 +141,11 @@ export const Projects = () => {
                       )}
                     </div>
                   )}
-                  {isExpanded ? <ChevronUp className="text-purple-500" /> : <ChevronDown className="text-[#94a3b8]" />}
+                  {isExpanded ? (
+                    <ChevronUp className="text-purple-500" />
+                  ) : (
+                    <ChevronDown className="text-[#94a3b8]" />
+                  )}
                 </div>
               </div>
 
@@ -153,7 +162,10 @@ export const Projects = () => {
                         <div className="space-y-4">
                           <ul className="space-y-3">
                             {proj.points.map((item, idx) => (
-                              <li key={idx} className="flex items-start gap-3 text-[#94a3b8] text-sm leading-relaxed">
+                              <li
+                                key={idx}
+                                className="flex items-start gap-3 text-[#94a3b8] text-sm leading-relaxed"
+                              >
                                 <div className="w-1.5 h-1.5 rounded-full bg-purple-500 mt-2 flex-shrink-0" />
                                 <span>{item}</span>
                               </li>
@@ -197,7 +209,10 @@ export const Projects = () => {
                         </div>
 
                         <div className="w-full">
-                          <ImageCarousel images={proj.images} title={proj.title} />
+                          <ImageCarousel
+                            images={proj.images}
+                            title={proj.title}
+                          />
                         </div>
                       </div>
                     </div>
