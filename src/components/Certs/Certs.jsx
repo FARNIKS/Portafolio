@@ -1,11 +1,43 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { certificatesData } from "../../data/portfolioData";
-import { ScrollText, Award, Calendar, Building2, Download, X, Filter } from "lucide-react";
+import { ScrollText, Award, Calendar, Building2, Download, X, Filter, ChevronDown, ChevronUp, Minimize2, Eye, EyeOff } from "lucide-react";
 
 export const Certs = () => {
   const [selectedCert, setSelectedCert] = useState(null);
   const [activeCategory, setActiveCategory] = useState("Todos");
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [columns, setColumns] = useState(1);
+  const dropdownRef = useRef(null);
+
+  // Handle responsive columns for "See more" logic
+  useEffect(() => {
+    const updateColumns = () => {
+      if (window.innerWidth >= 1024) {
+        setColumns(3);
+      } else if (window.innerWidth >= 640) {
+        setColumns(2);
+      } else {
+        setColumns(1);
+      }
+    };
+
+    updateColumns();
+    window.addEventListener("resize", updateColumns);
+    return () => window.removeEventListener("resize", updateColumns);
+  }, []);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   // Define categories based on data
   const categories = useMemo(() => {
@@ -29,7 +61,14 @@ export const Certs = () => {
 
   const openModal = (cert) => {
     setSelectedCert(cert);
+    setDropdownOpen(false);
     document.body.style.overflow = "hidden";
+  };
+
+  const handleFilterClick = (cat) => {
+    setActiveCategory(cat);
+    setDropdownOpen(false);
+    setIsExpanded(false); // Reset expansion when changing category
   };
 
   useEffect(() => {
@@ -42,6 +81,45 @@ export const Certs = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedCert, closeModal]);
 
+  // Reusable certificate card
+  const CertCard = ({ cert }) => (
+    <div className="bg-[#110f18] border border-[#272338] rounded-2xl p-6 flex flex-col justify-between hover:border-purple-500/50 transition-all group h-full">
+      <div className="space-y-4">
+        <div className="flex justify-between items-start">
+          <span className="text-[10px] font-bold px-2 py-1 bg-purple-500/10 text-purple-400 rounded uppercase">
+            {cert.badge || "Certificado"}
+          </span>
+          <span className="text-[10px] text-[#94a3b8] flex items-center gap-1">
+            <Calendar size={12} /> {cert.period}
+          </span>
+        </div>
+
+        <div>
+          <h4 className="text-lg font-bold text-[#f1f5f9] leading-tight mb-2 group-hover:text-purple-400 transition-colors">
+            {cert.title}
+          </h4>
+          <div className="flex items-center gap-2 text-[#94a3b8] text-sm">
+            <Building2 size={14} className="text-purple-500/70" />
+            <span className="truncate">{cert.issuer}</span>
+          </div>
+        </div>
+      </div>
+
+      <button
+        onClick={() => openModal(cert)}
+        className="mt-6 w-full py-2 bg-[#272338] hover:bg-purple-600 text-[#f1f5f9] rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2"
+      >
+        <ScrollText size={16} />
+        Ver Detalles
+      </button>
+    </div>
+  );
+
+  // Determine which certificates to show
+  const displayedCerts = isExpanded 
+    ? filteredCerts 
+    : filteredCerts.slice(0, columns);
+
   return (
     <section className="bg-[#13111c] border border-[#272338] rounded-3xl p-6 md:p-8 shadow-xl" id="certs">
       <div className="flex flex-wrap justify-between items-center mb-8 gap-4 border-b border-[#272338] pb-4">
@@ -53,7 +131,7 @@ export const Certs = () => {
         </div>
         <div className="flex items-center gap-2 text-[#94a3b8] text-xs font-medium">
           <Filter size={14} />
-          <span>{certificatesData.length} Certificados totales</span>
+          <span>{filteredCerts.length} {filteredCerts.length === 1 ? "Certificado" : "Certificados"}</span>
         </div>
       </div>
 
@@ -62,7 +140,7 @@ export const Certs = () => {
         {categories.map((cat) => (
           <button
             key={cat}
-            onClick={() => setActiveCategory(cat)}
+            onClick={() => handleFilterClick(cat)}
             className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 ${
               activeCategory === cat
                 ? "bg-purple-600 text-white shadow-lg shadow-purple-500/30"
@@ -74,54 +152,54 @@ export const Certs = () => {
         ))}
       </div>
 
-      {/* Certificates Grid */}
-      <motion.div 
-        layout
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-      >
-        <AnimatePresence mode="popLayout">
-          {filteredCerts.map((cert) => (
-            <motion.div
-              key={cert.id || cert.title}
-              layout
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.2 }}
-              className="bg-[#110f18] border border-[#272338] rounded-2xl p-6 flex flex-col justify-between hover:border-purple-500/50 transition-all group"
-            >
-              <div className="space-y-4">
-                <div className="flex justify-between items-start">
-                  <span className="text-[10px] font-bold px-2 py-1 bg-purple-500/10 text-purple-400 rounded uppercase">
-                    {cert.badge || "Certificado"}
-                  </span>
-                  <span className="text-[10px] text-[#94a3b8] flex items-center gap-1">
-                    <Calendar size={12} /> {cert.period}
-                  </span>
-                </div>
-
-                <div>
-                  <h4 className="text-lg font-bold text-[#f1f5f9] leading-tight mb-2 group-hover:text-purple-400 transition-colors">
-                    {cert.title}
-                  </h4>
-                  <div className="flex items-center gap-2 text-[#94a3b8] text-sm">
-                    <Building2 size={14} className="text-purple-500/70" />
-                    <span>{cert.issuer}</span>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                onClick={() => openModal(cert)}
-                className="mt-6 w-full py-2 bg-[#272338] hover:bg-purple-600 text-[#f1f5f9] rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2"
+      {/* Grid of Certificates */}
+      <div className="relative">
+        <motion.div
+          layout
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            {displayedCerts.map((cert) => (
+              <motion.div
+                key={cert.id || cert.title}
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.2 }}
               >
-                <ScrollText size={16} />
-                Ver Detalles
-              </button>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+                <CertCard cert={cert} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {/* See More / See Less Button */}
+        {filteredCerts.length > columns && (
+          <div className="mt-10 flex justify-center">
+            <button
+              onClick={() => setIsExpanded(!isExpanded)}
+              className={`flex items-center gap-2 px-8 py-3 rounded-2xl font-bold text-sm transition-all duration-300 ${
+                isExpanded 
+                  ? "bg-[#272338] text-[#94a3b8] hover:text-white hover:bg-[#332e42]" 
+                  : "bg-purple-600 text-white shadow-lg shadow-purple-500/30 hover:bg-purple-700"
+              }`}
+            >
+              {isExpanded ? (
+                <>
+                  <EyeOff size={18} />
+                  Ver menos
+                </>
+              ) : (
+                <>
+                  <Eye size={18} />
+                  Ver más ({filteredCerts.length - columns})
+                </>
+              )}
+            </button>
+          </div>
+        )}
+      </div>
 
       {/* Empty State */}
       {filteredCerts.length === 0 && (
