@@ -3,7 +3,8 @@
 export const contactData = {
   email: "migueljimenez021405@gmail.com",
   whatsappNumber: "573229020818",
-  whatsappMessage: "Hola Miguel, vi tu portafolio y me gustaría hablar contigo sobre un proyecto.",
+  whatsappMessage:
+    "Hola Miguel, vi tu portafolio y me gustaría hablar contigo sobre un proyecto.",
   githubUrl: "https://github.com/FARNIKS",
   linkedinUrl: "https://www.linkedin.com/in/miguel-angel-jimenez-fajardo",
   cvUrl: "/assets/Hoja de vida Miguel Jimenez.pdf",
@@ -200,7 +201,7 @@ export const certificatesData = [
     id: "1",
     category: "General",
     badge: "Título Tecnológico",
-    period: "2024 2026",
+    period: "2024 - 2026",
     title: "Tecnólogo en Análisis y Desarrollo de Software (ADSO) ",
     issuer: "SENA",
     issueDate: "2026",
@@ -210,17 +211,32 @@ export const certificatesData = [
   },
   {
     id: "20",
-    category: "General",
-    badge: "DESARROLLO CON IA",
+    category: "IA",
+    badge: "Desarrollo con IA",
     period: "2026",
     title: "Curso de Desarrollo con IA Gratis - El Nuevo Programador.",
-    issuer: "Código Facilito",
+    issuer: "BIG school",
     hours: "4h",
     issueDate: "02 Oct 2026",
     description:
       "Desarrollador enfocado en IA con Spec-Driven Development (SDD), agentes y skills para código limpio.",
     pdf: "/assets/certs/Certificado-Miguel-Jimenez-Fajardo-p8gw8qxt.pdf",
   },
+  {
+    id: "21",
+    category: "IA",
+    badge: "Jornada Formativa",
+    period: "2026",
+    title: "Certificado de Iniciación al Desarrollo con IA",
+    issuer: "BIG school",
+    hours: "6h",
+    issueDate: "10 Dec 2026",
+    isNew: true,
+    description:
+      "Participación en las jornadas formativas \"Desarrollo con IA: Programa con Agentes\" de BIG school (mouredev): construcción de agentes de IA, orquestación de herramientas y flujos de trabajo asistidos por modelos para automatizar tareas de desarrollo.",
+    pdf: "/assets/certs/Certificado-Agentes.pdf",
+  },
+
   {
     id: "2",
     category: "Frontend",
