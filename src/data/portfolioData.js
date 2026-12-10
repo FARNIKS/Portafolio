@@ -11,7 +11,6 @@ export const contactData = {
 };
 
 export const heroData = {
-  statusTag: "DISPONIBLE PARA OPORTUNIDADES",
   name: "Miguel Ángel",
   lastName: "Jiménez Fajardo",
   roleTitle: "Desarrollador de Software Full Stack Junior",
@@ -170,8 +169,8 @@ export const skillCategories = [
   {
     title: "Backend & Servidores",
     skills: [
-      { name: "Laravel 12 / PHP 8+", level: "Avanzado" },
-      { name: "SQL Server 2025", level: "Avanzado" },
+      { name: "Laravel 12 / PHP 8+", level: "Intermedio" },
+      { name: "SQL Server 2025", level: "Intermedio" },
       { name: "LDAP / Active Directory", level: "Intermedio" },
       { name: "Servidores IIS", level: "Intermedio" },
       { name: "Spring Boot / Java", level: "Intermedio" },
@@ -180,18 +179,18 @@ export const skillCategories = [
   {
     title: "Frontend & UI",
     skills: [
-      { name: "React.js", level: "Avanzado" },
-      { name: "JavaScript (ES6+)", level: "Avanzado" },
-      { name: "HTML5 / CSS3 / Bootstrap", level: "Avanzado" },
-      { name: "Consumo de REST APIs", level: "Avanzado" },
+      { name: "React.js", level: "Intermedio" },
+      { name: "JavaScript (ES6+)", level: "Intermedio" },
+      { name: "HTML5 / CSS3 / Bootstrap", level: "Intermedio" },
+      { name: "Consumo de REST APIs", level: "Intermedio" },
     ],
   },
   {
     title: "Herramientas & Metodologías",
     skills: [
-      { name: "Git / GitHub / GitFlow", level: "Avanzado" },
-      { name: "Postman / Testing API", level: "Avanzado" },
-      { name: "Prompt Engineering / IA", level: "Avanzado" },
+      { name: "Git / GitHub / GitFlow", level: "Intermedio" },
+      { name: "Postman / Testing API", level: "Intermedio" },
+      { name: "Prompt Engineering / IA", level: "Intermedio" },
     ],
   },
 ];
@@ -201,6 +200,7 @@ export const certificatesData = [
     id: "1",
     category: "General",
     badge: "Título Tecnológico",
+    pinned: true,
     period: "2024 - 2026",
     title: "Tecnólogo en Análisis y Desarrollo de Software (ADSO) ",
     issuer: "SENA",

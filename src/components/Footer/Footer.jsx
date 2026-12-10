@@ -1,78 +1,93 @@
 import React from "react";
+import { ArrowUp, Mail, MapPin } from "lucide-react";
+import { Github, Linkedin } from "lucide-brands";
+import { contactData, heroData } from "../../data/portfolioData";
+
+const quickLinks = [
+  { name: "Inicio", href: "#hero" },
+  { name: "Sobre Mí", href: "#about" },
+  { name: "Habilidades", href: "#skills" },
+  { name: "Experiencia", href: "#experience" },
+  { name: "Proyectos", href: "#projects" },
+  { name: "Certificados", href: "#certs" },
+  { name: "Contacto", href: "#contact" },
+];
 
 export const Footer = () => {
   return (
-    <footer className="bg-slate-950 border-t border-slate-800/80 py-12 text-slate-400 text-sm">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
-        {/* Nombre y Cargo */}
+    <footer className="mb-8 bg-[#13111c] border border-[#272338] rounded-3xl px-6 py-8 md:px-8 text-[#94a3b8] text-sm shadow-xl">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start text-center md:text-left">
+        {/* Identidad */}
         <div>
           <a
             href="#hero"
-            className="text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500 inline-block mb-2"
+            className="font-['Press_Start_2P'] text-[11px] text-white no-underline inline-block mb-3"
           >
-            Miguel Ángel Jiménez Fajardo
+            FARNIKS<span className="text-purple-500">.dev</span>
           </a>
-          <p className="text-slate-500 text-xs leading-relaxed">
-            Desarrollador de Software Full Stack Junior
+          <p className="text-[#f1f5f9] text-sm font-semibold">
+            {heroData.name} {heroData.lastName}
           </p>
-          <p className="text-slate-500 text-xs mt-1">Bogotá, D.C., Colombia</p>
+          <p className="text-xs text-[#94a3b8] mt-1">{heroData.roleTitle}</p>
+          <p className="text-xs text-[#6b7280] mt-1 flex items-center justify-center md:justify-start gap-1.5">
+            <MapPin size={12} /> Bogotá, D.C., Colombia
+          </p>
         </div>
 
-        {/* Enlaces Rápidos de Navegación */}
-        <div className="flex justify-center space-x-6 text-xs font-medium text-slate-300">
-          <a href="#hero" className="hover:text-blue-400 transition-colors">
-            Inicio
-          </a>
-          <a href="#about" className="hover:text-blue-400 transition-colors">
-            Sobre Mí
-          </a>
-          <a
-            href="#experience"
-            className="hover:text-blue-400 transition-colors"
-          >
-            Experiencia
-          </a>
-          <a href="#skills" className="hover:text-blue-400 transition-colors">
-            Habilidades
-          </a>
-          <a href="#contact" className="hover:text-blue-400 transition-colors">
-            Contacto
-          </a>
-        </div>
+        {/* Navegación */}
+        <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs font-medium">
+          {quickLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="text-[#94a3b8] hover:text-purple-400 transition-colors no-underline"
+            >
+              {link.name}
+            </a>
+          ))}
+        </nav>
 
-        {/* Redes y Contacto */}
-        <div className="flex flex-col md:items-end space-y-2">
-          <div className="flex justify-center md:justify-end space-x-5 text-slate-300 font-medium">
+        {/* Contacto y redes */}
+        <div className="flex flex-col items-center md:items-end gap-3">
+          <div className="flex items-center gap-3">
             <a
-              href="https://github.com"
+              href={contactData.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-blue-400 transition-colors"
+              className="p-2 rounded-full bg-[#110f18] border border-[#272338] text-[#94a3b8] hover:text-white hover:border-purple-500/50 transition-all"
+              aria-label="GitHub"
             >
-              GitHub
+              <Github size={16} />
             </a>
             <a
-              href="https://linkedin.com"
+              href={contactData.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-blue-400 transition-colors"
+              className="p-2 rounded-full bg-[#110f18] border border-[#272338] text-[#94a3b8] hover:text-white hover:border-purple-500/50 transition-all"
+              aria-label="LinkedIn"
             >
-              LinkedIn
+              <Linkedin size={16} />
             </a>
             <a
-              href="mailto:migueljimenez021405@gmail.com"
-              className="hover:text-blue-400 transition-colors"
+              href={`mailto:${contactData.email}`}
+              className="p-2 rounded-full bg-[#110f18] border border-[#272338] text-[#94a3b8] hover:text-white hover:border-purple-500/50 transition-all"
+              aria-label="Correo electrónico"
             >
-              Email
+              <Mail size={16} />
             </a>
           </div>
-          <p className="text-slate-500 text-xs">+57 322 902 0818</p>
+          <a
+            href="#hero"
+            className="inline-flex items-center gap-2 text-[11px] font-semibold text-purple-400 hover:text-purple-300 transition-colors no-underline"
+          >
+            <ArrowUp size={13} /> Volver al inicio
+          </a>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 mt-8 pt-6 border-t border-slate-900 text-center text-xs text-slate-600">
-        © {new Date().getFullYear()} Miguel Ángel Jiménez Fajardo. Desarrollado
-        con React & Tailwind CSS.
+      <div className="mt-8 pt-5 border-t border-[#272338] text-center text-[11px] text-[#6b7280]">
+        © {new Date().getFullYear()} {heroData.name} {heroData.lastName}.
+        Desarrollado con React & Tailwind CSS.
       </div>
     </footer>
   );

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { certificatesData } from "../../data/portfolioData";
 import {
@@ -9,12 +9,18 @@ import {
   Download,
   X,
   Eye,
-  EyeOff,
   Search,
   Clock,
   Sparkles,
   ExternalLink,
   BadgeCheck,
+  ChevronDown,
+  ChevronUp,
+  ChevronLeft,
+  ChevronRight,
+  LayoutGrid,
+  GalleryHorizontal,
+  MoveHorizontal,
 } from "lucide-react";
 
 const MONTHS = {
@@ -91,38 +97,36 @@ const CATEGORY_STYLES = {
 
 const styleFor = (category) => CATEGORY_STYLES[category] || CATEGORY_STYLES.General;
 
+const INITIAL_VISIBLE = 6;
+
 export const Certs = () => {
   const [selectedCert, setSelectedCert] = useState(null);
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [query, setQuery] = useState("");
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
   const [showViewer, setShowViewer] = useState(false);
-  const [columns, setColumns] = useState(1);
+  const [isMobile, setIsMobile] = useState(false);
+  const [mobileView, setMobileView] = useState("carousel");
+  const [carouselIndex, setCarouselIndex] = useState(0);
+  const carouselRef = useRef(null);
 
-  // Handle responsive columns for "See more" logic
+  // Detecta móvil para cambiar el patrón de navegación
   useEffect(() => {
-    const updateColumns = () => {
-      if (window.innerWidth >= 1024) {
-        setColumns(3);
-      } else if (window.innerWidth >= 640) {
-        setColumns(2);
-      } else {
-        setColumns(1);
-      }
-    };
-
-    updateColumns();
-    window.addEventListener("resize", updateColumns);
-    return () => window.removeEventListener("resize", updateColumns);
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
-  // Newest first
+  // Newest first, salvo los certificados fijados (título profesional)
   const sortedCerts = useMemo(
     () =>
-      [...certificatesData].sort(
-        (a, b) =>
-          parseDate(b.issueDate || b.period) - parseDate(a.issueDate || a.period),
-      ),
+      [...certificatesData].sort((a, b) => {
+        const pinnedDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+        if (pinnedDiff !== 0) return pinnedDiff;
+        return parseDate(b.issueDate || b.period) - parseDate(a.issueDate || a.period);
+      }),
     [],
   );
 
@@ -160,6 +164,13 @@ export const Certs = () => {
     });
   }, [sortedCerts, activeCategory, query]);
 
+  // Reinicia la paginación y el carrusel al cambiar filtros
+  const resetPagination = () => {
+    setVisibleCount(INITIAL_VISIBLE);
+    setCarouselIndex(0);
+    carouselRef.current?.scrollTo({ left: 0 });
+  };
+
   const closeModal = useCallback(() => {
     setSelectedCert(null);
     setShowViewer(false);
@@ -174,7 +185,12 @@ export const Certs = () => {
 
   const handleFilterClick = (cat) => {
     setActiveCategory(cat);
-    setIsExpanded(false); // Reset expansion when changing category
+    resetPagination();
+  };
+
+  const handleSearchChange = (value) => {
+    setQuery(value);
+    resetPagination();
   };
 
   useEffect(() => {
@@ -186,6 +202,37 @@ export const Certs = () => {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedCert, closeModal]);
+
+  // Índice activo del carrusel móvil
+  const handleCarouselScroll = useCallback(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const elLeft = el.getBoundingClientRect().left;
+    let closest = 0;
+    let minDistance = Infinity;
+
+    Array.from(el.children).forEach((child, index) => {
+      const distance = Math.abs(child.getBoundingClientRect().left - elLeft);
+      if (distance < minDistance) {
+        minDistance = distance;
+        closest = index;
+      }
+    });
+
+    setCarouselIndex(closest);
+  }, []);
+
+  const scrollToCert = (index) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const target = el.children[index];
+    if (!target) return;
+    const offset =
+      target.getBoundingClientRect().left -
+      el.getBoundingClientRect().left +
+      el.scrollLeft;
+    el.scrollTo({ left: offset, behavior: "smooth" });
+  };
 
   // Reusable certificate card
   const CertCard = ({ cert }) => {
@@ -246,7 +293,7 @@ export const Certs = () => {
             </span>
           )}
 
-          <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 py-2 text-[11px] font-semibold text-white bg-black/55 backdrop-blur-sm translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+          <span className="absolute inset-x-0 bottom-0 hidden sm:flex items-center justify-center gap-2 py-2 text-[11px] font-semibold text-white bg-black/55 backdrop-blur-sm translate-y-full group-hover:translate-y-0 transition-transform duration-300">
             <Eye size={13} /> Vista previa
           </span>
         </button>
@@ -284,10 +331,10 @@ export const Certs = () => {
     );
   };
 
-  // Determine which certificates to show
-  const displayedCerts = isExpanded
-    ? filteredCerts
-    : filteredCerts.slice(0, columns);
+  const gridCerts = filteredCerts.slice(0, visibleCount);
+  const hasMore = filteredCerts.length > visibleCount;
+  const canCollapse = !hasMore && filteredCerts.length > INITIAL_VISIBLE;
+  const useCarousel = isMobile && mobileView === "carousel";
 
   return (
     <section
@@ -317,7 +364,7 @@ export const Certs = () => {
       </div>
 
       {/* Tabs / Filter Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
         <div className="flex flex-wrap gap-2">
           {categories.map((cat) => {
             const count =
@@ -347,72 +394,166 @@ export const Certs = () => {
           })}
         </div>
 
-        <div className="relative w-full lg:w-64">
-          <Search
-            size={15}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280]"
-          />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setIsExpanded(false);
-            }}
-            placeholder="Buscar certificado o emisor..."
-            className="w-full pl-9 pr-3 py-2 bg-[#110f18] border border-[#272338] rounded-full text-xs text-[#f1f5f9] placeholder:text-[#6b7280] focus:outline-none focus:border-purple-500/60 transition-colors"
-          />
+        <div className="flex items-center gap-2">
+          <div className="relative flex-1 lg:w-60">
+            <Search
+              size={15}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280]"
+            />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              placeholder="Buscar certificado o emisor..."
+              className="w-full pl-9 pr-3 py-2 bg-[#110f18] border border-[#272338] rounded-full text-xs text-[#f1f5f9] placeholder:text-[#6b7280] focus:outline-none focus:border-purple-500/60 transition-colors"
+            />
+          </div>
+
+          {/* Selector de vista (solo móvil) */}
+          {isMobile && (
+            <button
+              type="button"
+              onClick={() =>
+                setMobileView((v) => (v === "carousel" ? "grid" : "carousel"))
+              }
+              className="flex-shrink-0 p-2 bg-[#110f18] border border-[#272338] rounded-full text-[#94a3b8] hover:text-purple-400 hover:border-purple-500/50 transition-all"
+              aria-label={
+                mobileView === "carousel"
+                  ? "Ver en cuadrícula"
+                  : "Ver en carrusel"
+              }
+            >
+              {mobileView === "carousel" ? (
+                <LayoutGrid size={16} />
+              ) : (
+                <GalleryHorizontal size={16} />
+              )}
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Grid of Certificates */}
-      <div className="relative">
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          <AnimatePresence mode="popLayout">
-            {displayedCerts.map((cert) => (
-              <motion.div
+      {/* Carrusel horizontal (móvil) */}
+      {useCarousel && filteredCerts.length > 0 && (
+        <div className="relative">
+          <div className="flex items-center justify-between mb-3 text-[11px] text-[#94a3b8]">
+            <span className="inline-flex items-center gap-1.5">
+              <MoveHorizontal size={13} className="text-purple-400" />
+              Desliza para explorar
+            </span>
+            <div className="flex items-center gap-2">
+              <span className="font-mono">
+                {carouselIndex + 1} / {filteredCerts.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => scrollToCert(Math.max(carouselIndex - 1, 0))}
+                disabled={carouselIndex === 0}
+                className="p-1.5 rounded-full bg-[#110f18] border border-[#272338] disabled:opacity-30 hover:border-purple-500/50 transition-all"
+                aria-label="Certificado anterior"
+              >
+                <ChevronLeft size={15} />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  scrollToCert(
+                    Math.min(carouselIndex + 1, filteredCerts.length - 1),
+                  )
+                }
+                disabled={carouselIndex >= filteredCerts.length - 1}
+                className="p-1.5 rounded-full bg-[#110f18] border border-[#272338] disabled:opacity-30 hover:border-purple-500/50 transition-all"
+                aria-label="Siguiente certificado"
+              >
+                <ChevronRight size={15} />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={carouselRef}
+            onScroll={handleCarouselScroll}
+            className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-1 px-1 pb-2"
+          >
+            {filteredCerts.map((cert) => (
+              <div
                 key={cert.id || cert.title}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.2 }}
+                className="snap-start shrink-0 w-[86%]"
               >
                 <CertCard cert={cert} />
-              </motion.div>
+              </div>
             ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {/* See More / See Less Button */}
-        {filteredCerts.length > columns && (
-          <div className="mt-10 flex justify-center">
-            <button
-              onClick={() => setIsExpanded(!isExpanded)}
-              className={`flex items-center gap-2 px-8 py-3 rounded-2xl font-bold text-sm transition-all duration-300 ${
-                isExpanded
-                  ? "bg-[#272338] text-[#94a3b8] hover:text-white hover:bg-[#332e42]"
-                  : "bg-purple-600 text-white shadow-lg shadow-purple-500/30 hover:bg-purple-700"
-              }`}
-            >
-              {isExpanded ? (
-                <>
-                  <EyeOff size={18} />
-                  Ver menos
-                </>
-              ) : (
-                <>
-                  <Eye size={18} />
-                  Ver más ({filteredCerts.length - columns})
-                </>
-              )}
-            </button>
           </div>
-        )}
-      </div>
+
+          {/* Barra de progreso del carrusel */}
+          <div className="mt-3 h-1 w-full bg-[#272338] rounded-full overflow-hidden">
+            <div
+              className="h-full bg-purple-500 transition-all duration-300"
+              style={{
+                width: `${((carouselIndex + 1) / filteredCerts.length) * 100}%`,
+              }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Grid de certificados (desktop y vista cuadrícula en móvil) */}
+      {!useCarousel && (
+        <div className="relative">
+          <motion.div
+            layout
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            <AnimatePresence mode="popLayout">
+              {gridCerts.map((cert) => (
+                <motion.div
+                  key={cert.id || cert.title}
+                  layout
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <CertCard cert={cert} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+
+          {(hasMore || canCollapse) && (
+            <div className="mt-10 flex flex-col items-center gap-3">
+              {hasMore ? (
+                <button
+                  onClick={() =>
+                    setVisibleCount((prev) =>
+                      Math.min(prev + INITIAL_VISIBLE, filteredCerts.length),
+                    )
+                  }
+                  className="flex items-center gap-2 px-8 py-3 rounded-2xl font-bold text-sm bg-purple-600 text-white shadow-lg shadow-purple-500/30 hover:bg-purple-700 transition-all"
+                >
+                  <ChevronDown size={18} />
+                  Cargar más ({filteredCerts.length - visibleCount})
+                </button>
+              ) : (
+                <button
+                  onClick={() => setVisibleCount(INITIAL_VISIBLE)}
+                  className="flex items-center gap-2 px-8 py-3 rounded-2xl font-bold text-sm bg-[#272338] text-[#94a3b8] hover:text-white hover:bg-[#332e42] transition-all"
+                >
+                  <ChevronUp size={18} />
+                  Ver menos
+                </button>
+              )}
+
+              <button
+                onClick={() => setVisibleCount(filteredCerts.length)}
+                className="text-[11px] font-semibold text-purple-400 hover:text-purple-300 transition-colors"
+              >
+                Mostrar los {filteredCerts.length} certificados
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Empty State */}
       {filteredCerts.length === 0 && (
@@ -428,17 +569,18 @@ export const Certs = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm"
             onClick={closeModal}
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-[#13111c] border border-[#272338] w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl"
+              initial={{ y: 40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 40, opacity: 0 }}
+              transition={{ type: "spring", damping: 26, stiffness: 260 }}
+              className="bg-[#13111c] border border-[#272338] w-full max-w-4xl max-h-[94vh] sm:max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="sticky top-0 bg-[#13111c]/90 backdrop-blur-md p-6 border-b border-[#272338] flex justify-between items-start gap-4 z-10">
+              <div className="sticky top-0 bg-[#13111c]/95 backdrop-blur-md p-5 sm:p-6 border-b border-[#272338] flex justify-between items-start gap-4 z-10">
                 <div className="pr-4">
                   <div className="flex flex-wrap items-center gap-2 mb-2">
                     <span
@@ -467,7 +609,7 @@ export const Certs = () => {
                 </button>
               </div>
 
-              <div className="p-6 md:p-8 space-y-6">
+              <div className="p-5 sm:p-6 md:p-8 space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="bg-[#110f18] border border-[#272338] rounded-xl p-4">
                     <p className="text-[10px] text-[#94a3b8] uppercase tracking-wider mb-1">
@@ -540,7 +682,7 @@ export const Certs = () => {
                       {showViewer ? (
                         <iframe
                           src={`${encodeURI(selectedCert.pdf)}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
-                          className="w-full h-[70vh] max-h-[720px]"
+                          className="w-full h-[60vh] sm:h-[70vh] max-h-[720px]"
                           title={`Certificado ${selectedCert.title}`}
                         />
                       ) : (
@@ -553,7 +695,7 @@ export const Certs = () => {
                           <img
                             src={thumbFor(selectedCert.pdf)}
                             alt={`Vista previa del certificado ${selectedCert.title}`}
-                            className="w-full max-h-[60vh] object-contain bg-[#0d0b13]"
+                            className="w-full max-h-[55vh] object-contain bg-[#0d0b13]"
                           />
                           <span className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 hover:opacity-100 transition-opacity">
                             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-600 text-white text-xs font-semibold">
@@ -566,7 +708,7 @@ export const Certs = () => {
                   </div>
                 )}
 
-                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row gap-3 pt-2 pb-2">
                   <button
                     onClick={closeModal}
                     className="flex-1 py-3 bg-[#272338] hover:bg-[#332e42] text-[#f1f5f9] rounded-xl font-semibold transition-all"

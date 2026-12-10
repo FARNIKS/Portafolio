@@ -4,7 +4,7 @@
 @theme {
   --font-pixel: "Press Start 2P", monospace;
   --font-sans: "Space Grotesk", sans-serif;
-  
+
   --color-bg-main: #09080e;
   --color-bg-card: #13111c;
   --color-bg-inner-card: #110f18;
@@ -16,16 +16,69 @@
 }
 
 @layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     @apply bg-[#09080e] text-[#f1f5f9] font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Foco visible accesible sin romper el diseño */
+  :focus-visible {
+    outline: 2px solid var(--color-purple-light);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Barra de scroll del tema */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0b13;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2d2840;
+    border-radius: 999px;
+    border: 2px solid #0d0b13;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3757;
   }
 }
 
-/* Keep some of the custom styles if needed, but we'll move most to Tailwind */
 :root {
   --nav-height: clamp(60px, 8vh, 80px);
 }
 
 [id] {
   scroll-margin-top: calc(var(--nav-height) + 1.5rem);
+}
+
+/* Oculta la barra de scroll en carruseles horizontales */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ajustes para usuarios que prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
