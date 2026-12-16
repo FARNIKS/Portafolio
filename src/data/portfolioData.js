@@ -231,10 +231,24 @@ export const certificatesData = [
     issuer: "BIG school",
     hours: "6h",
     issueDate: "10 Dec 2026",
-    isNew: true,
     description:
       "Participación en las jornadas formativas \"Desarrollo con IA: Programa con Agentes\" de BIG school (mouredev): construcción de agentes de IA, orquestación de herramientas y flujos de trabajo asistidos por modelos para automatizar tareas de desarrollo.",
     pdf: "/assets/certs/Certificado-Agentes.pdf",
+  },
+  {
+    id: "22",
+    category: "Backend",
+    badge: "Curso Profesional",
+    period: "2026",
+    title: "Curso de API REST con Laravel",
+    issuer: "Platzi",
+    hours: "10h",
+    issueDate: "11 Dec 2026",
+    isNew: true,
+    credentialId: "d08146ec-824a-4129-969f-758aeb13f909",
+    description:
+      "Diseño e implementación de APIs REST profesionales con Laravel: rutas y controladores, validación de datos, autenticación, versionado, recursos y buenas prácticas para construir servicios consumibles por aplicaciones frontend.",
+    pdf: "/assets/certs/diploma-laravel-api.pdf",
   },
 
   {

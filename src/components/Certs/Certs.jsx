@@ -25,17 +25,21 @@ import {
 
 const MONTHS = {
   ene: 0,
+  jan: 0,
   feb: 1,
   mar: 2,
   abr: 3,
+  apr: 3,
   may: 4,
   jun: 5,
   jul: 6,
   ago: 7,
+  aug: 7,
   sep: 8,
   oct: 9,
   nov: 10,
   dic: 11,
+  dec: 11,
 };
 
 // "10 Dec 2026" | "28 jun 2024" | "2026" -> timestamp
