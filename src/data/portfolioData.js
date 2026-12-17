@@ -244,11 +244,25 @@ export const certificatesData = [
     issuer: "Platzi",
     hours: "10h",
     issueDate: "11 Dec 2026",
-    isNew: true,
     credentialId: "d08146ec-824a-4129-969f-758aeb13f909",
     description:
       "Diseño e implementación de APIs REST profesionales con Laravel: rutas y controladores, validación de datos, autenticación, versionado, recursos y buenas prácticas para construir servicios consumibles por aplicaciones frontend.",
     pdf: "/assets/certs/diploma-laravel-api.pdf",
+  },
+  {
+    id: "23",
+    category: "Backend",
+    badge: "Curso Profesional",
+    period: "2026",
+    title: "Curso de Introducción a la Administración de Servidores",
+    issuer: "Platzi",
+    hours: "14h",
+    issueDate: "16 Dec 2026",
+    isNew: true,
+    credentialId: "9afae26d-ee38-4f0f-abb6-bb65a53b609f",
+    description:
+      "Fundamentos de administración de servidores: configuración del sistema operativo, gestión de usuarios y permisos, servicios, redes, monitoreo y despliegue de aplicaciones en entornos Linux.",
+    pdf: "/assets/certs/certificado-9bf0d391-2ada-4d1b-a95c-c80fac2ccbfa-9afae26d-ee38-4f0f-abb6-bb65a53b609f.pdf",
   },
 
   {
