@@ -7,7 +7,7 @@ export const contactData = {
     "Hola Miguel, vi tu portafolio y me gustaría hablar contigo sobre un proyecto.",
   githubUrl: "https://github.com/FARNIKS",
   linkedinUrl: "https://www.linkedin.com/in/miguel-angel-jimenez-fajardo",
-  cvUrl: "/assets/Hoja de vida Miguel Jimenez.pdf",
+  cvUrl: "/assets/Hoja de vida Administrador.pdf",
 };
 
 export const heroData = {
